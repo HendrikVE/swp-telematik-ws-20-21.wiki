@@ -8,7 +8,7 @@ Ziel des Projekts sollte eine Demo im Kontext „IoT Security“ sein, die z.B. 
 genommen und über das Smartphone gesteuert. Dann wird es durch einen Angreifer attackiert, manipuliert, übernommen. Die Smartphone-App oder eine LED-Ampel melden das dem legitimen Benutzer und bieten ihm an, eine Gegenmaßnahme anzustoßen. Diese führt dann das System wieder in einen „gesunden“, grünen Zustand.
 ## Idee
 
-Wir benutzen ein altes Softwareprojekt von Hendrik um damit einen kleinen Smarthome demonstrator zu bauen, der Fenster oder Türen überwacht und den Nutzer über den Zustandt informiert. Anschließend demonstrieren wir verschiedene Angriffsszenarien und mögliche gegenmaßnahmen.
+Wir benutzen ein [altes Softwareprojekt](https://github.com/HendrikVE/smarthome2) von Hendrik um damit einen kleinen Smarthome demonstrator zu bauen, der Fenster oder Türen überwacht und den Nutzer über den Zustandt informiert. Anschließend demonstrieren wir verschiedene Angriffsszenarien und mögliche gegenmaßnahmen.
 
 ## Geplante Demonstrationen
 * OTA Update Webserver aussetzen (mit einer Lücke)
