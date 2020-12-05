@@ -22,6 +22,8 @@ Wir benutzen ein [altes Softwareprojekt](https://github.com/HendrikVE/smarthome2
 * Smartphone Apps für Visualisierung eines Angriffes / Steuerung der Smarthome Komponenten
 * Verbindung über Bluetooth und Anzeige von Ampelsystem
 
+[Meilensteine]
+
 # verwendete Harware
 * 3x Raspberry Pi 3
 * 3x Netzteil für den Pi
