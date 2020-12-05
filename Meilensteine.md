@@ -12,14 +12,9 @@
 ## In Arbeit
 * 08.12.2020: Präsentationstermin der Themenvorstellung
 * Schnelles aufsetzen der Grundlegenden Smarthomezentrale
-* Implementation des ersten Angriffs
-* einfache Demonstartionsmöglichkeit des ersten Angriffs
-* Implementation des zweitenAngriffs
-* einfache Demonstartionsmöglichkeit des zweiten Angriffs
-* Implementation des dritten Angriffs
-* einfache Demonstartionsmöglichkeit des dritten Angriffs
+* Implementation und Dokumentation der Angriffe
 
-
+* Implementation bzw. Anpassung der Benutzeroberfläche für den Nutzer (Weboberfläche, Apps)
 
 * 19.01.2021: Präsentationtermin des Zwischenstands
 * 02.03.2021: Abschlusspräsentation
