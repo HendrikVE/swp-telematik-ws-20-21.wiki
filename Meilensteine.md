@@ -15,7 +15,7 @@
 * Implementation des ersten Angriffs
 * einfache Demonstartionsmöglichkeit des ersten Angriffs
 * Implementation des zweitenAngriffs
-* einfache Demonstartionsmöglichkeit des zweitenAngriffs
+* einfache Demonstartionsmöglichkeit des zweiten Angriffs
 * Implementation des dritten Angriffs
 * einfache Demonstartionsmöglichkeit des dritten Angriffs
 
