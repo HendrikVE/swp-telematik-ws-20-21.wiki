@@ -12,12 +12,12 @@ Wir benutzen ein [altes Softwareprojekt](https://github.com/HendrikVE/smarthome2
 
 ## Geplante Demonstrationen
 * OTA Update Webserver aussetzen (mit einer Lücke)
-* Webserver wird ausgenutzt und manipulierte Binärdatei wird hochgeladen
+* * Webserver wird ausgenutzt und manipulierte Binärdatei wird hochgeladen
 * * Secure Boot des ESP32 bemerkt dies, bricht das Update ab und gibt eine Warnmeldung an die App
 * Funkstörung
 * Energie Depletion Attack
 * ungesichertes MQTT
-* unbekannten esp32 ins Netzwerk einbinden und falsche Daten über Fensterstatus senden
+** unbekannten esp32 ins Netzwerk einbinden und falsche Daten über Fensterstatus senden
 # Software:
 * Smartphone Apps für Visualisierung eines Angriffes / Steuerung der Smarthome Komponenten
 * Verbindung über Bluetooth und Anzeige von Ampelsystem
