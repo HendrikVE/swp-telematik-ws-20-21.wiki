@@ -1,0 +1,1 @@
+hier die Detailinformationen zu unseren Angriffen
