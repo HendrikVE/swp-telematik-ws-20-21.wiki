@@ -29,4 +29,16 @@ Then get the config file for the nginx server located at `swp-telematik-ws-20-21
     }
 }`
 
-You have to replace SERVER_IP with the IP of the Pi. For the certificates, we will reuse the certificates used to set up the mqtt connection. Meaning on you local machine in `swp-telematik-ws-20-21/ESP32/window_alert/src/storage/certs` there is already `client.crt`,`client.key` and `ca.crt`. The CA-Certificat should also be on the PI already. Copy it to `/home/openhabian/CA/ca.crt`. All we need to do is create a new certificate for the nginx server and signing it with `ca.key`.    
+You have to replace `SERVER_IP` at `server_name` with the IP of the Pi. The certs you can name whatever you want of course. For the certificates, we will reuse the certificates used to set up the mqtt connection. Meaning on you local machine in `swp-telematik-ws-20-21/ESP32/window_alert/src/storage/certs` there is already `client.crt`,`client.key` and `ca.crt`. The CA-Certificat should also be on the PI already. Copy it to `ssl_client_certificate`. All we need to do is create a new certificate for the nginx server and signing it with `ca.key`(which you hopefully have kept).
+
+First we create the private key.
+
+`openssl genrsa -out nginx.key 2048`
+
+Then we create the certificate signing request. When it asks you for the Common Name, you must give the IP of the server.    
+`openssl req -new -nodes -key nginx.key -out nginx.csr`
+
+Finally, create the certificate and let the ca sign it. 
+`openssl x509 -req -in nginx.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out nginx.crt -days 500 -sha256`
+
+Copy `nginx.crt` to `ssl_certificate` and `nginx.key` to `ssl_certificate_key`. 
