@@ -35,10 +35,21 @@ First we create the private key.
 
 `openssl genrsa -out nginx.key 2048`
 
-Then we create the certificate signing request. When it asks you for the Common Name, you must give the IP of the server.    
+Then we create the certificate signing request. When it asks you for the Common Name, you must give the IP of the server.   
+ 
 `openssl req -new -nodes -key nginx.key -out nginx.csr`
 
 Finally, create the certificate and let the ca sign it. 
+
 `openssl x509 -req -in nginx.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out nginx.crt -days 500 -sha256`
 
 Copy `nginx.crt` to `ssl_certificate` and `nginx.key` to `ssl_certificate_key`. 
+
+Thats it for the certs. 
+
+Finally, use `htpasswd -c /etc/nginx/.htpasswd username` to create a username password file. 
+
+Now, restart nginx. `sudo service nginx restart`. 
+
+On your local machine, run `make menuconfig` in `swp-telematik-ws-20-21/ESP32/window_alert`. Go to the point `OTA config` and enter all the info. Note that the ESP will request the file relative to `root` in `ota.conf`.  You can now flash the ESP, and it will connect to the server for updates very securely with ssl and a password. The plan is hopefully that all of this setup stuff will be automated soon.
+
