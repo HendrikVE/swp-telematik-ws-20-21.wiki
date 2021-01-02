@@ -2,7 +2,7 @@ In this attack a hypothetical security flaw in an Update-Server for the ESP32 is
 
 # OTA Update
 
-The Espressif IDF for the ESP32 provides Over the Air(OTA) Update functionality, in which the ESP32 receives a new firmware image and writes it into an empty partition. It then reboots from that partition. In our case, the openhabian Raspberry Pi also runs an nginx server which hosts the updated firmware image. The ESP should also check that the image on the server is actually new so that it doesnt update itself forever. 
+The Espressif IDF for the ESP32 provides Over the Air(OTA) Update functionality, in which the ESP32 receives a new firmware image and writes it into an empty partition. It then reboots from that partition. In our case, the openhabian Raspberry Pi also runs an nginx server which hosts the updated firmware image. The ESP should also check that the image on the server is actually new so that it doesn't update itself forever, which it does at the moment.
 
 First we need to install nginx on the pi.
 
