@@ -47,7 +47,8 @@ Copy `nginx.crt` to `ssl_certificate` and `nginx.key` to `ssl_certificate_key`.
 
 Thats it for the certs. 
 
-Finally, use `htpasswd -c /etc/nginx/.htpasswd username` to create a username password file. 
+Finally, install `htpasswd` with `sudo apt install apache2-utils`.
+Use `htpasswd -c /etc/nginx/.htpasswd username` to create a username password file. 
 
 Now, restart nginx. `sudo service nginx restart`. 
 
