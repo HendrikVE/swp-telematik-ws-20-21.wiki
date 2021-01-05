@@ -6,7 +6,7 @@ The Espressif IDF for the ESP32 provides Over the Air(OTA) Update functionality,
 
 So that the ESP doesn't update itself in an endless loop, in `swp-telematik-ws-20-21/ESP32/window_alert/src/MANIFEST.h` is a variable `APP_VERSION_CODE`. The ESP will look on the Update Server into a folder called `APP_VERSION_CODE+1` for a new firmware image. If the folder doesn't exist or is empty, we assume there is no new update. So for example an update request would look like `https://192.168.178.19:4443/4/window_alert.bin`. The routine that handles all this is in `swp-telematik-ws-20-21/ESP32/window_alert/src/manager/UpdateManager.cpp`
 
-##Enabling OTA
+## Enabling OTA
 
 First we need to install nginx on the pi.
 
