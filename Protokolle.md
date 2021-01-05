@@ -21,3 +21,7 @@ Fertigstellung der Präsentation für die Themenvorstellung, definition verschie
 # 14.12.2020: Gruppentreffen in Webex
 
 Besprechung über den Fortschritt unserer Aufgaben. Hendrik hat über den Fortschritt beim erstellen der Scripte berichtet ([Issue 6](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/6)). Moritz hat über die Erkentnisse beim Angriff auf die Wlan verbindung berichtet ([Issue 3](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/3)). Leon hat erkenntnisse für den Angriff über Webserver mitgeteilt und hendrik über eventuelle zusätzliche notwendigkeiten in den startscripts informiert ([Issue 2](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/2)). Weiteres vorgehen für diese Woche besprochen sowie Arbeitsplanung für die Winterpause.
+
+# 4.1.2021: Gruppentreffen in Webex
+
+besprochen was gemacht wurde, umstellung auf open hab 3, testen der startscripts
