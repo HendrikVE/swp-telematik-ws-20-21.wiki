@@ -4,7 +4,9 @@ In this attack a hypothetical security flaw in an Update-Server for the ESP32 is
 
 The Espressif IDF for the ESP32 provides Over the Air(OTA) Update functionality, in which the ESP32 receives a new firmware image and writes it into an empty partition. It then reboots from that partition. In our case, the openhabian Raspberry Pi also runs an nginx server which hosts the updated firmware image. 
 
-So that the ESP doesn't update itself in an endless loop, in `swp-telematik-ws-20-21/ESP32/window_alert/src/MANIFEST.h` is a variable `APP_VERSION_CODE`. The ESP will look on the Update Server into a folder called `APP_VERSION_CODE+1` for a new firmware image. If the folder doesn't exist or is empty, we assume there is no new update. So for example a request would look like `https://192.168.178.19:4443/4/window_alert.bin`. The routine that handles all this is in `swp-telematik-ws-20-21/ESP32/window_alert/src/manager/UpdateManager.cpp`
+So that the ESP doesn't update itself in an endless loop, in `swp-telematik-ws-20-21/ESP32/window_alert/src/MANIFEST.h` is a variable `APP_VERSION_CODE`. The ESP will look on the Update Server into a folder called `APP_VERSION_CODE+1` for a new firmware image. If the folder doesn't exist or is empty, we assume there is no new update. So for example an update request would look like `https://192.168.178.19:4443/4/window_alert.bin`. The routine that handles all this is in `swp-telematik-ws-20-21/ESP32/window_alert/src/manager/UpdateManager.cpp`
+
+##Enabling OTA
 
 First we need to install nginx on the pi.
 
@@ -18,7 +20,7 @@ server {
     listen          [::]:4443 ssl default_server;
     server_name     SERVER_IP;
     root            /var/www/html/;
-
+` `
     ssl_certificate /home/openhabian/CA/SERVER_IP.crt;
     ssl_certificate_key /home/openhabian/CA/SERVER_IP.key;
 
