@@ -56,7 +56,7 @@ To enable Signed App Images, run `make menuconfig` in `swp-telematik-ws-20-21/ES
 Generate this keypair by running `openssl ecparam -name prime256v1 -genkey -noout -out secure_boot_signing_key.pem`. 
 Now you can build and flash the ESP. 
 
-You can test the image signing by putting an unsigned update on the OTA server. (Disable `Require signed app images`, `make` and put the binary file onto the OTA server). Then when you ESP does the OTA update, it should read
+You can test the image signing by putting an unsigned update on the OTA server. (Disable `Require signed app images`, `make` and put the binary file onto the OTA server). Then when you ESP tries the OTA update, it should read
 ```
 E (26232) secure_boot: image has invalid signature version field 0xffffffff
 E (26234) esp_image: Secure boot signature verification failed
