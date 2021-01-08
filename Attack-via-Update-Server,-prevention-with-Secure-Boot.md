@@ -46,4 +46,19 @@ On your local machine, run `make menuconfig` in `swp-telematik-ws-20-21/ESP32/wi
 
 # Secure Boot
 
-Secure Boot enables the signing of firmware images so that only those who possess the private signing key can update the ESP32. A public key is stored somewhere on the ESP to verify the image. There are different flavors of secure boot. The genuine hardware secure boot burns the public key into so called Efuses on the ESP. These Efuses are one time writable which means that even if you have physical access to the ESP you can't change the public key and can't flash a new image. So if you lose the private key the device is bricked. Because we might want to reuse the ESPs at some point or give them back to University we won't do that. We will use "Secure Boot light", which are Signed App Images. Same principle just that the public key is stored in the flash memory so it can be overwritten with physical access. However this still protects against attacks from the network, so it's enough for our OTA example.  
+Secure Boot enables the signing of firmware images so that only those who possess the private signing key can update the ESP32. A public key is stored somewhere on the ESP to verify the image. There are different flavors of secure boot. 
+
+The genuine hardware secure boot burns the public key into so called Efuses on the ESP. These Efuses are one time writable which means that even if you have physical access to the ESP you can't change the public key and can't flash a new image. So if you lose the private key the ESP is bricked. Because we might want to reuse the ESP at some point or give them back to University we won't do that. 
+
+We will use "Secure Boot light", which are Signed App Images. Same principle just that the public key is stored in the flash memory so it can be overwritten with physical access. However this still protects against attacks from the network, so it's enough for our OTA example. [You can read more about Secure Boot here.](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/security/secure-boot-v1.html)
+
+To enable Signed App Images, run `make menuconfig` in `swp-telematik-ws-20-21/ESP32/window_alert`. There go to `Security Features` and enable `Require signed app images`. Some new options will appear. `Verify app signature on update` and `Sign binaries during build` should be enabled, the rest not. `Secure boot private signing key` is the path to the keypair. 
+Generate this keypair by running `openssl ecparam -name prime256v1 -genkey -noout -out secure_boot_signing_key.pem`. 
+Now you can build and flash the ESP. 
+
+You can test the image signing by putting an unsigned update on the OTA server. (Disable `Require signed app images`, `make` and put the binary file onto the OTA server). Then when you ESP does the OTA update, it should read
+```
+E (26232) secure_boot: image has invalid signature version field 0xffffffff
+E (26234) esp_image: Secure boot signature verification failed
+[MAIN]  N: Error Occurred. Error #: 9
+```
