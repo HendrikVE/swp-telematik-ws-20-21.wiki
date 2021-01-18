@@ -22,4 +22,18 @@ the iot device  is now blocked. You can stop the attack with strg-c
 
 # How does the attacker do it in the real world?
 
+As you have noticed, to sucessfully attack block the specific device you would need to know the mac adress and the mac adress of the network. For that an atacker would start by Exploring the local networks with a wifi network explorer application. There is a number of free applications available for all Operating systems.
+
+Once the attacker knows the network and channel said network operates on, the atacker can simply start monitoring the local networks with the command
+
+`airmon-ng start (wlan adapter) (channel)`
+
+and save the data on the local machine with
+
+`airodump-ng -c (channel) --bssid (MACADRESSE vom WLAN) -w (dateiname) (wlnadapter)`
+
+at home the attacker then can use tools like wireshark to analyze the collected data and identify the desired iot devices. This can even e made easier by corralating data, such as a timestamp when the window was opened. Since the mac adress of the device is not encrypted, it can be simply read and the attacker has now evrything to start the attack.
+
+# Attack prevention
+
 ...
