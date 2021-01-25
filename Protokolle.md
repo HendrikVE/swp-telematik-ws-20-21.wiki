@@ -25,3 +25,11 @@ Besprechung über den Fortschritt unserer Aufgaben. Hendrik hat über den Fortsc
 # 4.1.2021: Gruppentreffen in Webex
 
 besprochen was gemacht wurde, umstellung auf open hab 3, testen der startscripts
+
+# 18.1.2021: Gruppentreffen in Webex
+
+besprechung und vorbereitung der präsentation. discussion des fortschritts der letzten woche
+
+# 25.1.2021: Gruppentreffen in Webex
+
+anfang des getting started guides, besprechung wie er getestet werden soll. discussion über den dritten angriff
