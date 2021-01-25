@@ -58,3 +58,6 @@ E (26232) secure_boot: image has invalid signature version field 0xffffffff
 E (26234) esp_image: Secure boot signature verification failed
 [MAIN]  N: Error Occurred. Error #: 9
 ```
+
+##Response to Pi
+The ESP publishes the error code during OTA Update to the mqtt topic "ota". The error code 9 corresponds to failed secure boot.
