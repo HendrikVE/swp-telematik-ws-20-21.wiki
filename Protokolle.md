@@ -1,22 +1,28 @@
 #  8.11.2020 Erste Teambesprechung in Webex
 
-kennenlernen aller Gruppenmitglieder, Festlegen unseres Themas sowie Planung weiterer Treffen
+- Kennenlernen aller Gruppenmitglieder
+- Festlegen unseres Themas sowie Planung weiterer Treffen
 
 # 10.11.2020: Gruppentreffen im Webex
 
-besprechung und Fertigstellung der Hardwareliste.
+- Besprechung und Fertigstellung der Hardwareliste
 
 # 23.11.2020: Abholen der Hardware
 
-Abholen und verteilen der Hardware vor der Uni. Löten der Verbinder an die Sensoren für einfache Montage am ESP.
+- Abholen und Verteilen der Hardware vor der Uni
+- Löten der Verbinder an die Sensoren für einfache Montage am ESP
 
 # 28.11.2020: Gruppentreffen im Webex
 
-Gemeinsames erstes einrichten der Hardware, aufspielen des Grundprojekts, einrichten der Smarthomezentrale.
+- Gemeinsames erstes Einrichten der Hardware
+- Aufspielen des Grundprojekts
+- Einrichten der Smarthomezentrale
 
 # 05.12 - 7.12.2020: Mehrere Gruppentreffen in Webex
 
-Fertigstellung der Präsentation für die Themenvorstellung, definition verschiedener Issues, Planung des weiteren vorgehens
+- Fertigstellung der Präsentation für die Themenvorstellung
+- Definition verschiedener Issues
+- Planung des weiteren Vorgehens
 
 # 14.12.2020: Gruppentreffen in Webex
 
@@ -24,12 +30,17 @@ Besprechung über den Fortschritt unserer Aufgaben. Hendrik hat über den Fortsc
 
 # 4.1.2021: Gruppentreffen in Webex
 
-besprochen was gemacht wurde, umstellung auf open hab 3, testen der startscripts
+- Besprechung was gemacht wurde
+- Umstellung auf openHAB 3
+- Testen der startscripts
 
 # 18.1.2021: Gruppentreffen in Webex
 
-besprechung und vorbereitung der präsentation. discussion des fortschritts der letzten woche
+- Besprechung und Vorbereitung der Präsentation
+- Diskussion des Fortschritts der letzten Woche
 
 # 25.1.2021: Gruppentreffen in Webex
 
-anfang des getting started guides, besprechung wie er getestet werden soll. discussion über den dritten angriff
+- Anfang des Getting Started Guides
+- Besprechung wie er getestet werden soll
+- Diskussion über den dritten Angriff
