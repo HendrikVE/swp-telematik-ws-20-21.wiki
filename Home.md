@@ -7,7 +7,7 @@ Homepage of our wiki for the LNDW demonstrator project
 The aim of the project should be a demo in the context of "IoT Security", which can be presented at the LNDW (Lange Nacht der Wissentschaften). There are no limits to your creativity! One possibility would be, for example, a warning system for your own smart home: One (or more) IoT device (s) are put into operation taken and controlled via the smartphone. Then it is attacked, manipulated, and taken over by an attacker. The smartphone app or an LED traffic light report this to the legitimate user and offer to initiate a countermeasure. This then leads the system back into a "healthy", green state.
 
 ## Idea
-We use an [old software project] (https://github.com/HendrikVE/smarthome2) from Hendrik to build a small smart home demonstrator that monitors windows or doors and informs the user about the status. We then demonstrate various attack scenarios and possible countermeasures.
+We use an [old software project](https://github.com/HendrikVE/smarthome2) from Hendrik to build a small smart home demonstrator that monitors windows or doors and informs the user about the status. We then demonstrate various attack scenarios and possible countermeasures.
 
 ## Planned demonstrations
 * Suspend OTA update web server (with a loophole)
