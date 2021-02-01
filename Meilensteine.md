@@ -1,20 +1,20 @@
-# Unsere Meilensteine
+# Our milestones
 
-## Bereits erreicht
-* 8.11.2020 Erste Teambesprechung und Festlegen unseres Themas
-* 10.11.2020: Fertigstellung der Hardwareliste
-* 23.11.2020: Abholen der Hardware
-* 28.11.2020: Gemeinsames erstes einrichten der Hardware
-* 07.12.2020: Fertigstellung der Präsentation für die Themenvorstellung
-* 08.12.2020: Präsentationstermin der Themenvorstellung
-* bis 23.12.20 Schnelles aufsetzen der Grundlegenden Smarthomezentrale
-* 19.01.2021: Präsentationstermin des Zwischenstands
+## Already reached
+* November 8th, 2020 First team meeting and determination of our topic
+* 11/10/2020: Completion of the hardware list
+* 11/23/2020: Pick up the hardware
+* 11/28/2020: First set up the hardware together
+* December 7th, 2020: Completion of the presentation for the topic presentation
+* December 8th, 2020: Presentation date of the topic presentation
+* until 23.12.20 quick setup of the basic smart home center
+* January 19th, 2021: Presentation date of the interim results
 
-## In Arbeit
-* bis 31.1.21 Implementation und Dokumentation der Angriffe
-* bis 20.2.21 Implementation bzw. Anpassung der Benutzeroberfläche für den Nutzer (Weboberfläche, Apps)
-* 02.03.2021: Abschlusspräsentation
-* bis 10.3.21: fertigstellen des Getting Started Guides
-* bis 20.03.21: Fertigstellen der Dokumentation
-* bis 31.03.2021: Übergabe des Git-Repos mit Webex Meeting
-* bis 15.04.2021: Abgabe der Hardware
+## In progress
+* Implementation and documentation of the attacks by 1/31/21
+* until 20.2.21 implementation or adaptation of the user interface for the user (web interface, apps)
+* March 2nd, 2021: final presentation
+* by March 10, 21: complete the Getting Started Guide
+* by March 20th, 21: Completion of the documentation
+* by March 31, 2021: Handover of the Git repo with Webex Meeting
+* until April 15, 2021: handover of hardware
