@@ -26,7 +26,10 @@ mount the SD card on a computer and open the partition rootfs. All following pat
         
 save your changes and put the SD card back in to the Raspberry Pi to boot it. After it is Booted, navigate to ~/swp-telematik-ws-20-21/openHABian/scripts/local_machine/ and run remote_setup_pi_openhabian.sh to start the setup process for this project. Please follow all directives of the Script.
 
+afterwards make sure to copy the generated certificates to a USB-Stick
+
 ### Configuring Putty to connect to the rasberry pi
 
+TODO
 
 # Set Up the ESP and ESP-Programming Environment
