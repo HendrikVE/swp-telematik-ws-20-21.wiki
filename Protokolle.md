@@ -1,50 +1,50 @@
-#  8.11.2020 Erste Teambesprechung in Webex
+# 8/11/2020 First team meeting in Webex
 
-- Kennenlernen aller Gruppenmitglieder
-- Festlegen unseres Themas sowie Planung weiterer Treffen
+- Getting to know all group members
+- Determine our topic and plan further meetings
 
-# 10.11.2020: Gruppentreffen im Webex
+# 11/10/2020: Group meeting on Webex
 
-- Besprechung und Fertigstellung der Hardwareliste
+- Discussion and completion of the hardware list
 
-# 23.11.2020: Abholen der Hardware
+# 23.11.2020: Pick up the hardware
 
-- Abholen und Verteilen der Hardware vor der Uni
-- Löten der Verbinder an die Sensoren für einfache Montage am ESP
+- Pick up and distribute the hardware in front of the university
+- Solder the connectors to the sensors for easy mounting on the ESP
 
-# 28.11.2020: Gruppentreffen im Webex
+# 28.11.2020: Group meeting on Webex
 
-- Gemeinsames erstes Einrichten der Hardware
-- Aufspielen des Grundprojekts
-- Einrichten der Smarthomezentrale
+- Joint initial setup of the hardware
+- Loading the basic project
+- Setting up the smart home center
 
-# 05.12 - 7.12.2020: Mehrere Gruppentreffen in Webex
+# 05.12 - 07.12.2020: Multiple group meetings in Webex
 
-- Fertigstellung der Präsentation für die Themenvorstellung
-- Definition verschiedener Issues
-- Planung des weiteren Vorgehens
+- Completion of the presentation for the topic introduction
+- Definition of various issues
+- Planning how to proceed
 
-# 14.12.2020: Gruppentreffen in Webex
+# 14.12.2020: Group meeting in Webex
 
-- Besprechung über den Fortschritt unserer Aufgaben
-  - Hendrik hat über den Fortschritt beim Erstellen der Scripte berichtet ([Issue 6](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/6))
-  - Moritz hat über die Erkentnisse beim Angriff auf die Wlan verbindung berichtet ([Issue 3](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/3))
-  - Leon hat Erkenntnisse für den Angriff über Webserver mitgeteilt und Hendrik über eventuelle zusätzliche Notwendigkeiten in den startscripts informiert ([Issue 2](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/2))
-- Weiteres Vorgehen für diese Woche besprochen sowie Arbeitsplanung für die Winterpause.
+- Discussion about the progress of our tasks
+  - Hendrik reported on the progress in creating the scripts ([Issue 6](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/6))
+  - Moritz reported on the findings during the attack on the WiFi connection ([Issue 3](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/3))
+  - Leon communicated findings for the attack via web server and informed Hendrik about any additional requirements in the startscripts ([Issue 2](https://github.com/HendrikVE/swp-telematik-ws-20-21/issues/2) )
+- Discussed the next steps for this week as well as work planning for the winter break.
 
-# 4.1.2021: Gruppentreffen in Webex
+# 4.1.2021: Group meeting in Webex
 
-- Besprechung was gemacht wurde
-- Umstellung auf openHAB 3
-- Testen der startscripts
+- Discussion of what was done
+- Changeover to openHAB 3
+- Testing the startscripts
 
-# 18.1.2021: Gruppentreffen in Webex
+# 18.1.2021: Group meeting in Webex
 
-- Besprechung und Vorbereitung der Präsentation
-- Diskussion des Fortschritts der letzten Woche
+- Discussion and preparation of the presentation
+- Discussion of last week's progress
 
-# 25.1.2021: Gruppentreffen in Webex
+# 25.1.2021: Group meeting in Webex
 
-- Anfang des Getting Started Guides
-- Besprechung wie er getestet werden soll
-- Diskussion über den dritten Angriff
+- Beginning of the Getting Started Guide
+- Discussion on how it should be tested
+- Discussion of the third attack
