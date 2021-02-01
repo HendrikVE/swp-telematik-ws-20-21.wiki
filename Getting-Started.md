@@ -33,3 +33,15 @@ afterwards make sure to copy the generated certificates to a USB-Stick
 TODO
 
 # Set Up the ESP and ESP-Programming Environment
+
+We use the ESP-IDF to build the firmware and flash it onto the ESP 32 chip.
+
+put here which git to clone.
+
+Add the following to your `.bashrc`:
+
+```
+export PATH="$HOME/esp/xtensa-esp32-elf/bin:$PATH"
+export IDF_PATH=~/esp/esp-idf
+export PATH="$IDF_PATH/tools:$PATH"
+```
