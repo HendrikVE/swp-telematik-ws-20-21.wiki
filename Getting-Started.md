@@ -45,6 +45,7 @@ Get it like this:
 mkdir ~/esp
 cd ~/esp
 git clone --recursive https://github.com/espressif/esp-idf
+cd esp-idf
 git checkout d3e562907f18d0c01bcbed8e2b47a6cf5357c7df
 ```
 If you put it in a different location you have to change all the paths accordingly (Don't do it). 
