@@ -1,4 +1,4 @@
-get the repo `git clone --recurse-submodules https://github.com/HendrikVE/swp-telematik-ws-20-21`
+Get this repo with: `git clone --recurse-submodules https://github.com/HendrikVE/swp-telematik-ws-20-21`
 
 # Set Up the Rasberry Pi
 
