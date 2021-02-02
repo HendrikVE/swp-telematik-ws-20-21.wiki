@@ -34,14 +34,54 @@ TODO
 
 # Set Up the ESP and ESP-Programming Environment
 
-We use the ESP-IDF to build the firmware and flash it onto the ESP 32 chip.
+## Setting up the enviroment
 
-put here which git to clone.
+We use the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) to build the firmware and flash it onto the ESP 32 chip. We use an older version for compatibility reasons.
 
-Add the following to your `.bashrc`:
+Get it like this:
+```
+mkdir ~/esp
+cd ~/esp
+git clone --recursive https://github.com/espressif/esp-idf.git
+git checkout d3e562907f18d0c01bcbed8e2b47a6cf5357c7df
+```
+If you put it in a different location you have to change all the paths accordingly (Don't do it). 
 
+We also need to get the [compiler](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html):
+```
+cd ~/esp
+curl --output xtensa-esp32-elf.tar.gz https://dl.espressif.com/dl/xtensa-esp32-elf-linux64-1.22.0-80-g6c4433a-5.2.0.tar.gz
+tar -xzf ~/Downloads/xtensa-esp32-elf.tar.gz
+```
+Change the linux64 to linux32 in the url if you have a 32 Bit system. 
+
+Now you can update the environment variables. 
+Add the following to your `.bashrc` and then restart the bash:
 ```
 export PATH="$HOME/esp/xtensa-esp32-elf/bin:$PATH"
 export IDF_PATH=~/esp/esp-idf
 export PATH="$IDF_PATH/tools:$PATH"
 ```
+
+## Dependencies
+
+This was the most problematic part for me, mostly because python2 is needed for the old version of the esp-idf. 
+`sudo apt-get install git wget make libncurses-dev flex bison gperf python python-serial`
+
+
+## Configuring and flashing the ESP
+
+Now we can connect to the esp. The connection is established over serial port. First things first, you should add your user to
+the `dialout` group, so that you have required rights to write to serial. Do this with `sudo usermod -a -G dialout $USER`. Adding a user to a group is not really registered until you re log-in, I don't really get it and would just recommend to restart your computer after you ran the command. It will safe you headaches. After you have restarted the computer, you can check your group membership with `id`.
+
+Afterwards, list serial ports with `ls /dev/tty*`. Then connect the ESP to the computer with usb, and list the serial ports again. 
+The port that has newly appeared is the one you use to connect. It will usually be `ttyUSB0`.
+Navigate to `swp-telematik-ws-20-21/ESP32/window_alert` and run `make menuconfig`. 
+This is a safe way to edit a file called `sdkconfig` which stores the configuration for the ESP. 
+Navigate to `Serial flasher config` and set the `Default serial port` to `/dev/<serial-port>`, with `<serial-port>` being 
+whatever you found before. 
+
+Now you can run `make flash monitor`. `make` just (re)-builds the binary if necessary, `flash` flashes it and with `monitor` you can view what goes on on the ESP. So later you can just run `make monitor` to look onto the ESP. To break out of monitor mode, press `Strg+5`. Building the binary takes some time, you can add `-j 4` to use multiple threads for speed-up, however if building fails it won't be clear, so I would let it run through a first to see if they are errors.      
+ 
+Hopefully it compiles. If it has flashed, the actual program starts. It will probably fail to connect to wifi because there are some other things you have to set in `make menuconfig`. 
+
