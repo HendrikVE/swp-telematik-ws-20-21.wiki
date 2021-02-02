@@ -55,6 +55,7 @@ We also need to get the [compiler](https://docs.espressif.com/projects/esp-idf/e
 cd ~/esp
 curl --output xtensa-esp32-elf.tar.gz https://dl.espressif.com/dl/xtensa-esp32-elf-linux64-1.22.0-80-g6c4433a-5.2.0.tar.gz
 tar -xzf ./xtensa-esp32-elf.tar.gz
+rm ./xtensa-esp32-elf.tar.gz
 ```
 Change the linux64 to linux32 in the url if you have a 32 Bit system. 
 
