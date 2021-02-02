@@ -48,3 +48,10 @@
 - Beginning of the Getting Started Guide
 - Discussion on how it should be tested
 - Discussion of the third attack
+
+# 1.2.2021: Group meeting in Webex
+
+- continuing work on the Getting Started Guide
+- Discussion off some test results
+- Discussion of the third attack, refining of current attacks
+- new issues opened
