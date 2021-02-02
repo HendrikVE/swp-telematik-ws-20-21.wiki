@@ -1,6 +1,6 @@
 Homepage of our wiki for the LNDW demonstrator project
 
-# Über unser Projekt
+# About the Project
 
 
 ## given task
