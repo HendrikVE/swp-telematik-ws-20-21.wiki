@@ -70,7 +70,7 @@ export PATH="$IDF_PATH/tools:$PATH"
 ## Dependencies
 
 This was the most problematic part for me, mostly because python2 is needed for the old version of the esp-idf. 
-`sudo apt-get install git wget make libncurses-dev flex bison gperf python python-serial`
+`sudo apt install git curl wget make libncurses-dev flex bison gperf python python-serial`
 
 
 ## Configuring and flashing the ESP
