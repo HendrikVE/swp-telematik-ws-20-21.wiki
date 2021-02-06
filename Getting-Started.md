@@ -54,13 +54,14 @@ To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-
 ### Troubleshooting
 
 * `Exec format error`
-
 The toolchain we use is a precompiled ELF file called `xtensa-esp32-elf-gcc`. If you run `file xtensa-esp32-elf-gcc`, it says `ELF 64-bit LSB executable, x86-64`. If you don't have a `x86-64` Architecture, there's probably gonna be an `Exec format error`. Later when you run `make` it might also claim it can't find the toolchain even though it is linked correctly. You can check your architecture with `lscpu`. I recommend using a virtual machine in such a case, you can use [this .iso](https://www.linuxmint.com/edition.php?id=285).
 
 ## Configuring and flashing the ESP
 
+To interact with the ESP and configure it, you have to navigate to `swp-telematik-ws-20-21/ESP32/window_alert` where you can run a bunch of commands starting with `make`. Just `make` builds the binary, `make menuconfig` brings up a configuration menu, `make flash` flashes the binary to the ESP and also (re)-builds the binary if necessary, and with `make monitor` you can read the ESP's output. You can also chain these commands, like `make flash monitor`. 
+
 Now we can connect to the esp. The connection is established over serial port. First things first, you should add your user to
-the `dialout` group, so that you have required rights to write to serial. Do this with `sudo usermod -a -G dialout $USER`. Adding a user to a group is not really registered until you re log-in, I don't really get it and would just recommend to restart your computer after you ran the command. It will safe you headaches. After you have restarted the computer, you can check your group membership with `id`.
+the `dialout` group, so that you have required rights to write to serial. Do this with `sudo usermod -a -G dialout $USER`. Adding a user to a group is not really registered until you re log-in to the shell, I don't really get it and would just recommend to restart your computer after you ran the command. It will safe you headaches. After you have restarted the computer, you can check your group membership with `id`.
 
 Afterwards, list serial ports with `ls /dev/tty*`. Then connect the ESP to the computer with usb, and list the serial ports again. 
 The port that has newly appeared is the one you use to connect. It will usually be `ttyUSB0`.
