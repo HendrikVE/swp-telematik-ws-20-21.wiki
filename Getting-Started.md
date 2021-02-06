@@ -54,9 +54,11 @@ To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-
 ### Troubleshooting
 
 * `Exec format error`
+
 The toolchain we use is a precompiled ELF file called `xtensa-esp32-elf-gcc`. If you run `file xtensa-esp32-elf-gcc`, it says `ELF 64-bit LSB executable, x86-64`. If you don't have a `x86-64` Architecture, there's probably gonna be an `Exec format error`. Later when you run `make` it might also claim it can't find the toolchain even though it is linked correctly. You can check your architecture with `lscpu`. I recommend using a virtual machine in such a case, you can use [this .iso](https://www.linuxmint.com/edition.php?id=285).
 
 * A bunch of very annoying python dependency errors.
+
 To what extent python2 vs 3 is used in the project is kind of a mess. To debug, first use `which python3` and `which python` to figure out where the binaries are stored, this depends on your `PATH`. In my case it was `usr/bin`. Then do `ls -l /usr/bin/python*` to see all the symbolic links pointing to different version. Also `python --version` and `python3 --version`. You can also use `pip3 show <Modul>` to figure out where a specific Python module is stored. However, while there is still python2 and 3, pip2 is no longer in most repositories. There might be a problem that you need a module for python2. 
 
 When I did a clean run through this guide on a VM, what did the trick was just making your `python` symbolic link point to the `python3` binary. For example if `ls -l /usr/bin/python*` looks like this:
