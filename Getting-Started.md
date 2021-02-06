@@ -51,6 +51,8 @@ export PATH="$IDF_PATH/tools:$PATH"
 
 To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-gcc -v`.
 
+Then, also run the other script in `swp-telematik-ws-20-21/ESP32/window_alert/tools` called `init_project.sh`, which copies the default config to our project.
+
 ### Troubleshooting
 
 * `Exec format error`
