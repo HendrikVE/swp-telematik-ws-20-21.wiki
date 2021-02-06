@@ -53,21 +53,19 @@ To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-
 
 Then, also run the other script in `swp-telematik-ws-20-21/ESP32/window_alert/tools` called `init_project.sh`, which copies the default config to our project.
 
-### Troubleshooting
+## Troubleshooting
 
-#### `Exec format error`
+### `Exec format error`
 
 The toolchain we use is a precompiled ELF file called `xtensa-esp32-elf-gcc`. If you run `file xtensa-esp32-elf-gcc`, it says `ELF 64-bit LSB executable, x86-64`. If you don't have a `x86-64` Architecture, there's probably gonna be an `Exec format error`. Later when you run `make` it might also claim it can't find the toolchain even though it is linked correctly. You can check your architecture with `lscpu`. I recommend using a virtual machine in such a case, you can use [this .iso](https://www.linuxmint.com/edition.php?id=285).
 
-### Annoying Python dependency errors.
+### Python dependency errors.
 
 For example: `Pyserial is not installed for /usr/bin/python.` or `ImportError: No module named serial`.
 
-To what extent python2 vs 3 is used in the project I don't quit understand. It's probably fine to use Python 3 for everything, more on that in a bit. 
+To what extent python2 vs 3 is used in this project is very opaque. Luckily, when I did a clean run through this guide on the Linux Mint VM linked above, what did the trick is going into `make menuconfig` to the point `SDK tool configuration` and setting `Python 2 interpreter` to `python3`. Then it build the binaries without any errors. 
 
-To debug, first use `which python3` and `which python` to figure out where the binaries are stored, this depends on your `PATH`. In my case it was `usr/bin`. Then do `ls -l /usr/bin/python*` to see all the symbolic links pointing to different python version. Also `python --version` and `python3 --version`. You can also use `pip3 show <Modul>` to figure out where a specific Python module is stored. In my case, they are stored in `/usr/lib/python2.7` and `/usr/lib/python3*` respectively. However, while there is still python2 and 3, pip2 is no longer in most repositories. There might be a problem that you need a module for python2 but can't get pip. 
-
-Luckily, when I did a clean run through this guide on a VM, what did the trick was just making your `python` symbolic link point to the `python3` binary. For example if `ls -l /usr/bin/python*` looks like this:
+If that doesn't work, some debugging tips. First use `which python3` and `which python` to figure out where the python binaries are stored, this depends on your `PATH`. In my case it was `usr/bin`. Then do `ls -l /usr/bin/python*` to see all the symbolic links pointing to different python binaries. It might look like this:
 
 ```
 lrwxrwxrwx 1 root root       7 Apr 15  2020 /usr/bin/python -> python2
@@ -78,9 +76,9 @@ lrwxrwxrwx 1 root root       9 Feb  6 12:50 /usr/bin/python3 -> python3.8
 
 ```
 
-I ran `cd \usr\bin` and then `sudo ln -sf python3 python`. This silenced any python complaints.
+Also `python --version` and `python3 --version`. You can also use `pip3 show <module>` to figure out where a specific python module is stored. In my case, they are stored in `/usr/lib/python2.7` and `/usr/lib/python3` respectively. However, while there is still python2 and 3, pip2 is no longer in most repositories, and it's a pain to get it. There might be a problem that you need a module for python2 but can't get pip2. You might also need to change some symbolic links, for example `sudo ln -sf python3 python` run in the `/usr/bin` above changes the default python to 3
 
-#### `error: 'mbedtls_ssl_conf_psk' was not declared in this scope`
+### `error: 'mbedtls_ssl_conf_psk' was not declared in this scope`
 
 You probably forgot to run `init_project.sh`.
 
