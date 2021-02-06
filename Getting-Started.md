@@ -58,17 +58,16 @@ The toolchain we use is a precompiled ELF file called `xtensa-esp32-elf-gcc`. If
 
 ## Configuring and flashing the ESP
 
-To interact with the ESP and configure it, you have to navigate to `swp-telematik-ws-20-21/ESP32/window_alert` where you can run a bunch of commands starting with `make`. Just `make` builds the binary, `make menuconfig` brings up a configuration menu, `make flash` flashes the binary to the ESP and also (re)-builds the binary if necessary, and with `make monitor` you can read the ESP's output. You can also chain these commands, like `make flash monitor`. 
+To interact with the ESP and configure it, you have to navigate to `swp-telematik-ws-20-21/ESP32/window_alert` where you can run a bunch of commands starting with `make`. Just `make` builds the binary, `make menuconfig` brings up a configuration menu, `make flash` flashes the binary to the ESP and before also (re)-builds the binary if necessary, and with `make monitor` you can read the ESP's output.  To break out of monitor mode, press `Strg+5`. You can also chain these commands, like `make flash monitor`. 
+
+`make menuconfig` is just a safe way to set variables in a file called `sdkconfig`, which stored the config for the ESP. You can add more options to the menu by editing a file called `Kconfig.projbuild` located in `window_alert/src`. 
 
 Now we can connect to the esp. The connection is established over serial port. First things first, you should add your user to
 the `dialout` group, so that you have required rights to write to serial. Do this with `sudo usermod -a -G dialout $USER`. Adding a user to a group is not really registered until you re log-in to the shell, I don't really get it and would just recommend to restart your computer after you ran the command. It will safe you headaches. After you have restarted the computer, you can check your group membership with `id`.
 
 Afterwards, list serial ports with `ls /dev/tty*`. Then connect the ESP to the computer with usb, and list the serial ports again. 
 The port that has newly appeared is the one you use to connect. It will usually be `ttyUSB0`.
-Navigate to `swp-telematik-ws-20-21/ESP32/window_alert` and run `make menuconfig`. 
-This is a safe way to edit a file called `sdkconfig` which stores the configuration for the ESP. 
-Navigate to `Serial flasher config` and set the `Default serial port` to `/dev/<serial-port>`, with `<serial-port>` being 
-whatever you found before. 
+In `window_alert` run `make menuconfig`. Navigate to `Serial flasher config` and set the `Default serial port` to `/dev/<serial-port>`, with `<serial-port>` being whatever you found before. 
 
 Now you can run `make flash monitor`. `make` just (re)-builds the binary if necessary, `flash` flashes it and with `monitor` you can view what goes on on the ESP. So later you can just run `make monitor` to look onto the ESP. To break out of monitor mode, press `Strg+5`. Building the binary takes some time, you can add `-j 4` to use multiple threads for speed-up, however if building fails it won't be clear, so I would let it run through a first to see if they are errors.      
  
