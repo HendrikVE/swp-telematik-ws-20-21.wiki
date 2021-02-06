@@ -36,41 +36,17 @@ TODO
 
 # Set Up the ESP and ESP-Programming Environment
 
-## Setting up the enviroment
+## Setting up the environment
 
-We use the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) to build the firmware and flash it onto the ESP 32 chip. We use an older version for compatibility reasons.
+Go to `swp-telematik-ws-20-21/ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to set up the environment and download dependencies. It could take a bit. Afterwards open a new tab so that the updated `.bashrc` takes effect.
 
-Get it like this:
-```
-mkdir ~/esp
-cd ~/esp
-git clone --recursive https://github.com/espressif/esp-idf
-cd esp-idf
-git checkout d3e562907f18d0c01bcbed8e2b47a6cf5357c7df
-```
-If you put it in a different location you have to change all the paths accordingly (Don't do it). 
+The script downloads the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) and [xtensa-esp32 toolchain](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html), and stores them in `~/esp32/esp-idf` and `~/esp32/xtensa-esp32-elf` respectively. We use older versions for compatibility reasons so if you see a warning like `WARNING: Toolchain version is not supported: crosstool-ng-1.22.0-97-gc752ad5` don't worry about it. The script also adds the following lines to the bottom of your `.bashrc`.
 
-We also need to get the [compiler](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html):
-```
-cd ~/esp
-curl --output xtensa-esp32-elf.tar.gz https://dl.espressif.com/dl/xtensa-esp32-elf-linux64-1.22.0-80-g6c4433a-5.2.0.tar.gz
-tar -xzf ./xtensa-esp32-elf.tar.gz
-rm ./xtensa-esp32-elf.tar.gz
-```
-Change the linux64 to linux32 in the url if you have a 32 Bit system. 
 
-Now you can update the environment variables. 
-Add the following to your `.bashrc` and then restart the bash:
-```
-export PATH="$HOME/esp/xtensa-esp32-elf/bin:$PATH"
-export IDF_PATH=~/esp/esp-idf
-export PATH="$IDF_PATH/tools:$PATH"
-```
 
-## Dependencies
+### Troubleshooting
 
-This was the most problematic part for me, mostly because python2 is needed for the old version of the esp-idf. 
-`sudo apt install git curl wget make libncurses-dev flex bison gperf python python-serial`
+The script downloads the toolchain  [xtensa-esp32](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html) with the compiler we use as a precompiled ELF file called `xtensa-esp32-elf-gcc`
 
 
 ## Configuring and flashing the ESP
