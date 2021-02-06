@@ -38,16 +38,24 @@ TODO
 
 ## Setting up the environment
 
-Go to `swp-telematik-ws-20-21/ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to set up the environment and download dependencies. It could take a bit. Afterwards open a new tab so that the updated `.bashrc` takes effect.
+Go to `swp-telematik-ws-20-21/ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to set up the environment. It could take a bit. Afterwards open a new tab so that the updated `.bashrc` takes effect.
 
-The script downloads the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) and [xtensa-esp32 toolchain](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html), and stores them in `~/esp32/esp-idf` and `~/esp32/xtensa-esp32-elf` respectively. We use older versions for compatibility reasons so if you see a warning like `WARNING: Toolchain version is not supported: crosstool-ng-1.22.0-97-gc752ad5` don't worry about it. The script also adds the following lines to the bottom of your `.bashrc`.
+The script gets a bunch of dependencies. It then downloads the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) and [xtensa-esp32 toolchain](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html), and stores them in `~/esp32/esp-idf` and `~/esp32/xtensa-esp32-elf` respectively. We use older versions for compatibility reasons so if you see a warning like `WARNING: Toolchain version is not supported: crosstool-ng-1.22.0-97-gc752ad5` at some point don't worry about it. The script also adds the exports to the bottom of your `.bashrc`:
 
+```
+# ESP32
+export PATH="$PATH:$HOME/esp32/xtensa-esp32-elf/bin"
+export IDF_PATH="$HOME/esp32/esp-idf"
+export PATH="$IDF_PATH/tools:$PATH"
+```
 
+To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-gcc -v`.
 
 ### Troubleshooting
 
-The script downloads the toolchain  [xtensa-esp32](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html) with the compiler we use as a precompiled ELF file called `xtensa-esp32-elf-gcc`
+* `Exec format error`
 
+The toolchain we use is a precompiled ELF file called `xtensa-esp32-elf-gcc`. If you run `file xtensa-esp32-elf-gcc`, it says `ELF 64-bit LSB executable, x86-64`. If you don't have a `x86-64` Architecture, there's probably gonna be an `Exec format error`. Later when you run `make` it might also claim it can't find the toolchain even though it is linked correctly. You can check your architecture with `lscpu`. I recommend using a virtual machine in such a case, you can use [this .iso](https://www.linuxmint.com/edition.php?id=285).
 
 ## Configuring and flashing the ESP
 
