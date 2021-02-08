@@ -55,7 +55,7 @@ Then, also run the other script in `swp-telematik-ws-20-21/ESP32/window_alert/to
 
 ## Configuring and flashing the ESP
 
-To interact with the ESP and configure it, you have to navigate to `swp-telematik-ws-20-21/ESP32/window_alert` where you can run a bunch of commands starting with `make`. Just `make` builds the binary, `make menuconfig` brings up a configuration menu, `make flash` flashes the binary to the ESP and before also (re)-builds the binary if necessary, and with `make monitor` you can read the ESP's output.  To break out of monitor mode, press `Strg+5`. You can also chain these commands, like `make flash monitor`. 
+To interact with the ESP and configure it, you have to navigate to `swp-telematik-ws-20-21/ESP32/window_alert` where you can run a bunch of commands starting with `make`. Just `make` builds the binary, `make menuconfig` brings up a configuration menu, `make flash` flashes the binary to the ESP and before also (re)-builds the binary if necessary, and with `make monitor` you can read the ESP's output.  To break out of monitor mode, press `Ctrl+5`. You can also chain these commands, like `make flash monitor`. 
 
 `make menuconfig` is just a safe way to set variables in a file called `sdkconfig`, which stores the configuration for the ESP. You can add more options to this menu by editing a file called `Kconfig.projbuild` located in `window_alert/src`. 
 
@@ -68,12 +68,42 @@ In `window_alert` run `make menuconfig`. Navigate to `Serial flasher config` and
 
 If you are building the project on a VM, getting the VM to recognize the USB is a bit more involved. [This is a nice tutorial for VirtualBox](https://www.linuxbabe.com/virtualbox/access-usb-from-virtualbox-guest-os). 
 
-Before we flash, there a still some more settings we should set. Go to `OTA config` and type in the IP of the raspberry pi to `OTA server address`. You can ignore the rest for now (OTA server does not actually require a password). Go to `WiFi config` and enter your SSID and password. Finally, go to `MQTT config` and again enter mqtt username, password and ip of the pi.
+Before we flash, there a still some more settings we have to set. Go to `OTA config` and type in the IP of the raspberry pi into `OTA server address`. You can ignore the rest for now (OTA server does not actually require a password). Go to `WiFi config` and enter your SSID and password. Finally, go to `MQTT config` and again enter mqtt username, password and IP of the pi.
 
-Now you can run `make flash monitor`. Building the binary takes some time, you can add `-j 4` to use multiple threads for speed-up, however if building fails it won't be clear, so I would let it run through a first to see if they are errors.      
- 
-Hopefully it compiles. If it has flashed, the actual program starts. It will probably fail to connect to wifi because there are some other things you have to set in `make menuconfig`. 
+TODO: certs
 
+Now you can run `make flash monitor`. After build and flash, you should see something like this:
+
+```
+[MAIN]  N: Connect to WiFi...
+[MAIN]  N: Connected
+[MAIN]  N: Connect to MQTT broker...
+[MAIN]  N: Connected
+[MAIN]  N: init task queue
+[MAIN]  N: Wakeup was not caused by deep sleep
+[MAIN]  N: device is running version: 1.0.0 (1)
+[MAIN]  N: window sensor #0: 
+[MAIN]  N: open
+[MAIN]  N: HTTP GET... failed in ota. error: 404
+[MAIN]  N: Either there are no new updates or they can't be found.
+[MAIN]  N: Exiting OTA Update
+[MAIN]  N: go to sleep
+```
+
+The 404 is expected behaviour, just the ESP trying to do an OTA update, see the page about the Update Server for that. The ESP says the window sensor is open. You can connect the magnet sensor to pins 14 and 15 of the ESP, and close it. The ESP will wake up and say this:
+```
+[MAIN]  N: Connect to WiFi...
+[MAIN]  N: Connected
+[MAIN]  N: Connect to MQTT broker...
+[MAIN]  N: Connected
+[MAIN]  N: init task queue
+[MAIN]  N: Wakeup caused by external signal using RTC_CNTL
+[MAIN]  N: window sensor #0: 
+[MAIN]  N: closed
+[MAIN]  N: go to sleep
+``` 
+
+And that's it. You may have noticed that building the binary takes quite some time, you can add `-j 4` to use multiple threads for speed-up, however if one thread errors out the others still run through so you might not notice the error. I would let it build with one thread the first time. Also, very annoyingly, the entire binary has to be rebuild any time you make a change in the menunconfig for some reason.
 
 ## Troubleshooting
 
@@ -107,3 +137,7 @@ You probably forgot to run `init_project.sh`.
 ### Time Out when connecting to ESP over serial
 Something like that: `Connecting........_____....._____....._____....._____....._____....._____.....____`
 You can change the baud rate in `Serial flasher config` from `make menuconfig`. Try the three different suggested rates.
+
+### SSL errors
+
+Both the OTA and MQTT Server require a client certificate. We use the same certs for both. These should be automatically generated and placed in the right directory  
