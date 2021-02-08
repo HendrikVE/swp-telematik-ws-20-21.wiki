@@ -103,3 +103,7 @@ Also `python --version` and `python3 --version`. You can also use `pip3 show <mo
 ### `error: 'mbedtls_ssl_conf_psk' was not declared in this scope`
 
 You probably forgot to run `init_project.sh`.
+
+### Time Out when connecting to ESP over serial
+Something like that: `Connecting........_____....._____....._____....._____....._____....._____.....____`
+You can change the baud rate in `Serial flasher config` from `make menuconfig`. Try the three different suggested rates.
