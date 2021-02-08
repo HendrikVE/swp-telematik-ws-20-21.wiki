@@ -68,7 +68,9 @@ In `window_alert` run `make menuconfig`. Navigate to `Serial flasher config` and
 
 If you are building the project on a VM, getting the VM to recognize the USB is a bit more involved. [This is a nice tutorial for VirtualBox](https://www.linuxbabe.com/virtualbox/access-usb-from-virtualbox-guest-os). 
 
-Now you can run `make flash monitor`. `make` just (re)-builds the binary if necessary, `flash` flashes it and with `monitor` you can view what goes on on the ESP. So later you can just run `make monitor` to look onto the ESP. To break out of monitor mode, press `Strg+5`. Building the binary takes some time, you can add `-j 4` to use multiple threads for speed-up, however if building fails it won't be clear, so I would let it run through a first to see if they are errors.      
+Before we flash, there a still some more settings we should set. Go to `OTA config` and type in the IP of the raspberry pi to `OTA server address`. You can ignore the rest for now (OTA server does not actually require a password). Go to `WiFi config` and enter your SSID and password. Finally, go to `MQTT config` and again enter mqtt username, password and ip of the pi.
+
+Now you can run `make flash monitor`. Building the binary takes some time, you can add `-j 4` to use multiple threads for speed-up, however if building fails it won't be clear, so I would let it run through a first to see if they are errors.      
  
 Hopefully it compiles. If it has flashed, the actual program starts. It will probably fail to connect to wifi because there are some other things you have to set in `make menuconfig`. 
 
