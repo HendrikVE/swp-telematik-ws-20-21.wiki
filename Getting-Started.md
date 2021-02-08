@@ -137,3 +137,9 @@ You probably forgot to run `init_project.sh`.
 ### Time Out when connecting to ESP over serial
 Something like that: `Connecting........_____....._____....._____....._____....._____....._____.....____`
 You can change the baud rate in `Serial flasher config` from `make menuconfig`. Try the three different suggested rates.
+
+### SSL Errors
+As I said above, the certs for the ESP are stored in `swp-telematik-ws-20-21/openHABian/scripts/local_machine/certs_for_window_alert`.
+On the PI, the certs are stored in `/home/openhabian/CA` for the OTA server and `/etc/mosquitto/ca_certificates` and `/etc/mosquitto/certs` for the MQTT server. 
+
+The certs are tied to IP addresses, so if you get a new router or your router changes the IP of the PI or ESP, connection will be refused. You can set an IP to be permanent in the settings of your router, and should do so. If you get a new router with a different address range, you have to remake the certs.  
