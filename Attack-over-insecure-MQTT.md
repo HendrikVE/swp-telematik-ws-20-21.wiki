@@ -5,6 +5,6 @@ This attack only works if the MQTT server is left unprotected. In our case the M
 The question then is what you will actually spam. 
 * The obvious thing would be to spam `CLOSED`, with the hope that you can open the window with the single `OPEN` message being drowned out or overlooked. However, unless the `OPEN` message is totally lost (maybe possible with extremely high spam rate?), it will still reach the pi and cause an alarm. 
 * You can spam `OPEN`. The point is that every time `OPEN` reaches the pi there will be an alarm. All these false alarms will then annoy the user of the smarthome system. They might think the alarm is broken, and turn it off or just ignore it. A tried and true technique of car thieves around the world.
-*Similarly, you could just randomly send `OPEN` or `CLOSED` to make the user lose trust in the alarm system.
+* Similarly, you could just randomly send `OPEN` or `CLOSED` to make the user lose trust in the alarm system.
 
 You can enable the spamming in `swp-telematik-ws-20-21/ESP32/window_alert` with `make menuconfig`. Navigate to `Sensor config`, `Window sensor 1` and then `enable spam MQTT topic attack`. You can also set `spam interval in miliseconds`. Default is 5 seconds between messages. 
