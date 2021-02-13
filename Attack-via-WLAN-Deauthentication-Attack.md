@@ -22,6 +22,10 @@ the iot device  is now blocked. You can stop the attack with strg-c
 
 To get your wlan back after `sudo airmon-ng check kill` use `sudo service NetworkManager restart`.
 
+# Troubleshooting
+
+
+
 # How does the attacker do it in the real world?
 
 As you have noticed, to sucessfully attack block the specific device you would need to know the mac adress and the mac adress of the network. For that an atacker would start by Exploring the local networks with a wifi network explorer application. There is a number of free applications available for all Operating systems.
