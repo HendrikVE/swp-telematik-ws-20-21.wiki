@@ -40,7 +40,7 @@ TODO
 
 Clone the git repository from [https://github.com/HendrikVE/swp-telematik-ws-20-21.git](https://github.com/HendrikVE/swp-telematik-ws-20-21.git)
 
-`git clone https://github.com/HendrikVE/swp-telematik-ws-20-21.git`
+`git clone --recurse-submodules https://github.com/HendrikVE/swp-telematik-ws-20-21.git`
 
 ## Setting up the environment
 
