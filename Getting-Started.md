@@ -36,6 +36,10 @@ TODO
 
 # Set Up the ESP and ESP-Programming Environment
 
+## Pull the repository
+
+Pull the git repository from [https://github.com/HendrikVE/swp-telematik-ws-20-21.git](https://github.com/HendrikVE/swp-telematik-ws-20-21.git)
+
 ## Setting up the environment
 
 Go to `swp-telematik-ws-20-21/ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to set up the environment. It could take a bit. Afterwards open a new tab so that the updated `.bashrc` takes effect.
