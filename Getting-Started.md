@@ -57,6 +57,8 @@ export PATH="$IDF_PATH/tools:$PATH"
 
 To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-gcc -v`.
 
+**if the check does not work, check your .bashrc file in your home folder (aktivate show hidden files to find it) and make sure the above mentioned paths are copied to the bottom.**
+
 Then, also run the other script in `swp-telematik-ws-20-21/ESP32/window_alert/tools` called `init_project.sh`, which copies the default config to our project.
 
 ## Configuring and flashing the ESP
