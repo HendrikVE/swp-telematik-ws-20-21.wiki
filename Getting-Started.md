@@ -36,9 +36,9 @@ TODO
 
 # Set Up the ESP and ESP-Programming Environment
 
-## Pull the repository
+## Clone the repository
 
-Pull the git repository from [https://github.com/HendrikVE/swp-telematik-ws-20-21.git](https://github.com/HendrikVE/swp-telematik-ws-20-21.git)
+Clone the git repository from [https://github.com/HendrikVE/swp-telematik-ws-20-21.git](https://github.com/HendrikVE/swp-telematik-ws-20-21.git)
 
 ## Setting up the environment
 
