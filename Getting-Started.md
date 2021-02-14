@@ -15,6 +15,8 @@ Get this repo with: `git clone --recurse-submodules https://github.com/HendrikVE
 
 go To [https://www.openhab.org/](https://www.openhab.org/) and Download OpenHabian 3. Install the Image on the SD-Card. you can use the programm Etcher for this. Now insert the SD Card into the pi and start the pi. Wait until the installation is finished. The standard username and password for the openhabian system is **openhabian:openhabian** . Clone the project Repository into your Home folder. Then shutdown the pi.
 
+Note: should you not already have a key, you can generate one with `ssh-keygen`
+
 ### Copying Setup Scripts
 
 _All information for this part can also be found in the readme file in swp-telematik-ws-20-21/openHABian/scripts/local_machine/_
