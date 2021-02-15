@@ -17,18 +17,21 @@ One Way to disable an iot device is by disconnecting it from the network. If it 
 sudo airmon-ng check kill
 ```
 2. identify wlan adapter
+run the command
 ```
-sudo airmon-ng start [wlan interface]
+iwconfig
 ```
 
-the interface is usually **wlan0** under the point interface it will list the name of your wlan adapter.
+it will show you a list of your network interfaces. identify your wlan adapter and note it down.
 
 3. identify the wlan network
+
 ```
+sudo airmon-ng start [wlan adapter]
 sudo airodump-ng [wlan adapter]
 ```
 
-this will show you a list of all aktive wlan networks. Note down the bssid and channel of your testnetwork.
+this will put your wlan adapter into the monitoring mode and show you a list of all aktive wlan networks. Note down the bssid and channel of your testnetwork. alternatively you can look up the mac adress of your network on your router.
 
 4. identify the device mac adress.
 
