@@ -48,7 +48,7 @@ Clone the git repository from [https://github.com/HendrikVE/swp-telematik-ws-20-
 
 Go to `swp-telematik-ws-20-21/ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to set up the environment. It could take a bit. Afterwards open a new tab so that the updated `.bashrc` takes effect.
 
-The script gets a bunch of dependencies. It then downloads the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) and [xtensa-esp32 toolchain](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html), and stores them in `~/esp32/esp-idf` and `~/esp32/xtensa-esp32-elf` respectively. We use older versions for compatibility reasons so if you see a warning like `WARNING: Toolchain version is not supported: crosstool-ng-1.22.0-97-gc752ad5` at some point don't worry about it. The script also adds the exports to the bottom of your `.bashrc`:
+The script gets a bunch of dependencies. It then downloads the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) and [xtensa-esp32 toolchain](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html), and stores them in `~/esp32/esp-idf` and `~/esp32/xtensa-esp32-elf` respectively. We use older versions for compatibility reasons so if you see a warning like `WARNING: Toolchain version is not supported: crosstool-ng-1.22.0-97-gc752ad5` at some point don't worry about it. The script also adds the exports to the bottom of your `.profile`:
 
 ```
 # ESP32
@@ -56,10 +56,11 @@ export PATH="$PATH:$HOME/esp32/xtensa-esp32-elf/bin"
 export IDF_PATH="$HOME/esp32/esp-idf"
 export PATH="$IDF_PATH/tools:$PATH"
 ```
+Note that the `.profile` only activates if you start a new login shell. You can run `source ~/.profile` or log out of your account.
 
 To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-gcc -v`.
 
-**if the check does not work, check your .bashrc file in your home folder (aktivate show hidden files to find it) and make sure the above mentioned paths are copied to the bottom.**
+**if the check does not work, check your .profile file in your home folder (aktivate show hidden files to find it) and make sure the above mentioned paths are copied to the bottom.**
 
 Then, also run the other script in `swp-telematik-ws-20-21/ESP32/window_alert/tools` called `init_project.sh`, which copies the default config to our project.
 
