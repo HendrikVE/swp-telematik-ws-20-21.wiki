@@ -39,7 +39,7 @@ wlan0     IEEE 802.11  Mode:Master  Tx-Power=31 dBm
 it will show you a list of your network interfaces. identify your wlan adapter and note it down. usually the adapter is named wlan0.
 
 3. identify the wlan network
-
+run the commands 
 ```
 > sudo airmon-ng start [wlan adapter]
 > sudo airodump-ng [wlan adapter]
