@@ -31,7 +31,21 @@ sudo airmon-ng start [wlan adapter]
 sudo airodump-ng [wlan adapter]
 ```
 
-this will put your wlan adapter into the monitoring mode and show you a list of all aktive wlan networks. Note down the bssid and channel of your testnetwork. alternatively you can look up the mac adress of your network on your router.
+this will put your wlan adapter into the monitoring mode and show you a list of all aktive wlan networks. Note down the bssid and channel of your testnetwork. alternatively you can look up the mac adress of your network on your router. It will look something like this:
+
+```
+ BSSID              PWR  Beacons    #Data, #/s  CH  MB   ENC  CIPHER AUTH ESSID
+                                                                                                       
+ B8:27:EB:84:DF:AB  -45       25        0    0   5  54e  WPA2 CCMP   PSK  PiLantestbla                 
+ C0:25:06:F8:2D:F3  -62        9        0    0   6  54e. WPA2 CCMP   PSK  borganer            
+ C0:C9:E3:29:7E:56  -76       16        0    0   1  54e. WPA2 CCMP   PSK  Mirs                         
+ C6:C9:E3:29:7E:56  -76       16        0    0   1  54e. WPA2 CCMP   PSK  <length:  0>                 
+ 9C:C7:A6:64:EB:69  -76       13        0    0  11  54e. WPA2 CCMP   PSK  galan              
+ C0:C9:E3:29:7C:F2  -83       13        0    0   1  54e. WPA2 CCMP   PSK  Mirs                         
+ C6:C9:E3:29:7C:F2  -84        8        0    0   1  54e. WPA2 CCMP   PSK  <length:  0>                 
+ 4C:09:D4:2A:9B:F4  -89        2        0    0   1  54e  WPA2 CCMP   PSK  EasyBox-2A9B36               
+ 00:24:FE:AC:7A:AF  -91        5        0    0   6  54e. WPA2 CCMP   PSK  E_G 
+```
 
 4. identify the device mac adress.
 
