@@ -2,11 +2,13 @@ In this attack a hypothetical security flaw in an Update-Server for the ESP32 is
 
 # OTA Update
 
-The Espressif IDF for the ESP32 provides Over the Air(OTA) Update functionality, in which the ESP32 receives a new firmware image and writes it into an empty partition. It then reboots from that partition. In our case, the openhabian Raspberry Pi also runs an nginx server which hosts the updated firmware image. 
+The Espressif IDF for the ESP32 provides Over the Air(OTA) update functionality, meaning update over WLAN, in which the ESP32 receives a new firmware image and writes it into an empty partition. It then reboots from that partition. This is useful if your ESP is in a place where you can't easily connect to it with USB. In our case, the openhabian Raspberry Pi also runs an nginx server which hosts updated firmware images. So you would build the image on your computer (by running `make`, the binary is `ESP32/window_alert/build/window_alert.bin`), and then copy it to the pi (with `scp`). Each time the ESP is reset it attempts an update. Of course, we could much easier update by just flashing over USB, this is just for demonstration purposes. The ESP looks for updates relative to the `root` directory defined in the `ota.conf` file, which after set-up is stored on the pi in `etc/nginx/conf.d`. The default `root` is `/var/www/html/`. 
 
-So that the ESP doesn't update itself in an endless loop, in `swp-telematik-ws-20-21/ESP32/window_alert/src/MANIFEST.h` is a variable `APP_VERSION_CODE`. The ESP will look on the Update Server into a folder called `APP_VERSION_CODE+1` for a new firmware image. If the folder doesn't exist or is empty, we assume there is no new update. So for example an update request would look like `https://192.168.178.19:4443/4/window_alert.bin`. The routine that handles all this is in `swp-telematik-ws-20-21/ESP32/window_alert/src/manager/UpdateManager.cpp`
+## Versioning Mechanism
 
-## Enabling OTA
+We need to keep the ESP from updating in an endless loop. `ESP32/window_alert/src/MANIFEST.h` contains a variable called `APP_VERSION_CODE`. The ESP will look on the Update Server into a directory called `APP_VERSION_CODE+1` for a new firmware image. If the directory doesn't exist or is empty, we assume there is no new update. For example, assume the ESP starts with `APP_VERSION_CODE==1`, then the update request to the server would look like `https://192.168.178.19:4443/2/window_alert.bin`. If there is a folder `2` on the server that contains `window_alert.bin`, it is downloaded and written into the flash memory. The ESP resets. Then assume in this new image `APP_VERSION_CODE==2`. The Esp requests `https://192.168.178.19:4443/3/window_alert.bin`. This time, lets say there is no `3` directory, so the Esp stops the update and starts its normal processes. The routine that handles the updates this is in `ESP32/window_alert/src/manager/UpdateManager.cpp`. This is not very elegant because you need to go into the code yourself to increase the `APP_VERSION_CODE` variable each time you push an update to the server, but what can you do.
+
+## Setting-up OTA
 
 First we need to install nginx on the pi.
 
