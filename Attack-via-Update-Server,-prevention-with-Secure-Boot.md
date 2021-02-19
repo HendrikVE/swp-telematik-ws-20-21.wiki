@@ -13,7 +13,7 @@ Most of the set-up is done by the `setup_ota_server.sh` script, which was alread
 We need to keep the ESP from updating in an endless loop. `ESP32/window_alert/src/MANIFEST.h` contains a variable called `APP_VERSION_CODE`. The ESP will look on the Update Server into a directory called `APP_VERSION_CODE+1` for a new firmware image. If the directory doesn't exist or is empty, we assume there is no new update. For example, assume the ESP starts with `APP_VERSION_CODE==1`, then the update request to the server would look like `https://192.168.178.19:4443/2/window_alert.bin`. If there is a folder `2` on the server that contains `window_alert.bin`, it is downloaded and written into the flash memory. The ESP resets. Then assume in this new image `APP_VERSION_CODE==2`. The Esp requests `https://192.168.178.19:4443/3/window_alert.bin`. This time, lets say there is no `3` directory, so the Esp stops the update and starts its normal processes. The routine that handles the updates this is in `ESP32/window_alert/src/manager/UpdateManager.cpp`. This is not very elegant because you need to go into the code yourself to increase the `APP_VERSION_CODE` variable each time you push an update to the server, but what can you do.
 
 ## What `setup_ota_server.sh` does
-You don't have to read this, just from an earlier version of this page when we hadn't written the script yet.
+**You don't have to read this**, just from an earlier version of this page when we hadn't written the script yet.
 First we need to install nginx on the pi.
 
 `sudo apt install nginx`
