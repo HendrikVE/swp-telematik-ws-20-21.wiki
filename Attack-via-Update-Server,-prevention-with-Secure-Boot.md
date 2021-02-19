@@ -1,15 +1,19 @@
-In this attack a hypothetical security flaw in an Update-Server for the ESP32 is used to upload a malicious firmware image. Without secure boot, the ESP32 would write the malicious image into its flash memory, however with secure boot it won't because the image is not signed. This shows the additional layer of security that secure boot provides. 
+In this attack a hypothetical security flaw (in practice we just have access) in an Update-Server for the ESP32 is used to upload a malicious firmware image. Without secure boot, the ESP32 would write the malicious image into its flash memory, however with secure boot it won't because the image is not signed. This shows the additional layer of security that secure boot provides. 
 
 # OTA Update
 
 The Espressif IDF for the ESP32 provides Over the Air(OTA) update functionality, meaning update over WLAN, in which the ESP32 receives a new firmware image and writes it into an empty partition. It then reboots from that partition. This is useful if your ESP is in a place where you can't easily connect to it with USB. In our case, the openhabian Raspberry Pi also runs an nginx server which hosts updated firmware images. So you would build the image on your computer (by running `make`, the binary is `ESP32/window_alert/build/window_alert.bin`), and then copy it to the pi (with `scp`). Each time the ESP is reset it attempts an update. Of course, we could much easier update by just flashing over USB, this is just for demonstration purposes. The ESP looks for updates relative to the `root` directory defined in the `ota.conf` file, which after set-up is stored on the pi in `etc/nginx/conf.d`. The default `root` is `/var/www/html/`. 
 
-## Versioning Mechanism
+## Setting-up OTA
+
+Most of the set-up is done by the `setup_ota_server.sh` script, which was already executed when you ran the `remote_setup_pi_openhabian.sh` during set-up. All you need to do is run `make menuconfig` in `ESP32/window_alert`. Go to the point `OTA config` and enter the ip of the pi. The server doesn't actually require a password, so ignore the rest. 
+
+## Location of Updates, Versioning Mechanism
 
 We need to keep the ESP from updating in an endless loop. `ESP32/window_alert/src/MANIFEST.h` contains a variable called `APP_VERSION_CODE`. The ESP will look on the Update Server into a directory called `APP_VERSION_CODE+1` for a new firmware image. If the directory doesn't exist or is empty, we assume there is no new update. For example, assume the ESP starts with `APP_VERSION_CODE==1`, then the update request to the server would look like `https://192.168.178.19:4443/2/window_alert.bin`. If there is a folder `2` on the server that contains `window_alert.bin`, it is downloaded and written into the flash memory. The ESP resets. Then assume in this new image `APP_VERSION_CODE==2`. The Esp requests `https://192.168.178.19:4443/3/window_alert.bin`. This time, lets say there is no `3` directory, so the Esp stops the update and starts its normal processes. The routine that handles the updates this is in `ESP32/window_alert/src/manager/UpdateManager.cpp`. This is not very elegant because you need to go into the code yourself to increase the `APP_VERSION_CODE` variable each time you push an update to the server, but what can you do.
 
-## Setting-up OTA
-
+## What `setup_ota_server.sh` does
+You don't have to read this, just from an earlier version of this page when we hadn't written the script yet.
 First we need to install nginx on the pi.
 
 `sudo apt install nginx`
@@ -40,26 +44,29 @@ You have to replace `SERVER_IP` at `server_name` with the IP of the Pi. The cert
 
 Now, restart nginx. `sudo service nginx restart`. 
 
-On your local machine, run `make menuconfig` in `swp-telematik-ws-20-21/ESP32/window_alert`. Go to the point `OTA config` and enter all the info. Note that the ESP will request the file relative to `root` in `ota.conf`.  You can now flash the ESP, and it will connect to the server for updates very securely with ssl and a password. The plan is hopefully that all of this setup stuff will be automated soon.
-
 # Secure Boot
 
 Secure Boot enables the signing of firmware images so that only those who possess the private signing key can update the ESP32. A public key is stored somewhere on the ESP to verify the image. There are different flavors of secure boot. 
 
 The genuine hardware secure boot burns the public key into so called Efuses on the ESP. These Efuses are one time writable which means that even if you have physical access to the ESP you can't change the public key and can't flash a new image. So if you lose the private key the ESP is bricked. Because we might want to reuse the ESP at some point or give them back to University we won't do that. 
 
-We will use "Secure Boot light", which are Signed App Images. Same principle just that the public key is stored in the flash memory so it can be overwritten with physical access. However this still protects against attacks from the network, so it's enough for our OTA example. [You can read more about Secure Boot here.](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/security/secure-boot-v1.html)
+We will use "Secure Boot light", which are Signed App Images. Same principle just that the public key is stored in the flash memory so it can be overwritten with physical access (i.e. over USB). However this still protects against attacks from the network, so it's enough for our OTA example. [You can read more about Secure Boot here.](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/security/secure-boot-v1.html)
 
-To enable Signed App Images, run `make menuconfig` in `swp-telematik-ws-20-21/ESP32/window_alert`. There go to `Security Features` and enable `Require signed app images`. Some new options will appear. `Verify app signature on update` and `Sign binaries during build` should be enabled, the rest not. `Secure boot private signing key` is the path to the keypair. 
+## Enable Signed App Images
+
+To enable Signed App Images, run `make menuconfig` in `ESP32/window_alert`. There go to `Security Features` and enable `Require signed app images`. Some new options will appear. `Verify app signature on update` and `Sign binaries during build` should be enabled, the rest not. `Secure boot private signing key` is the path to the keypair. 
 Generate this keypair by running `openssl ecparam -name prime256v1 -genkey -noout -out secure_boot_signing_key.pem`. 
 Now you can build and flash the ESP. 
 
-You can test the image signing by putting an unsigned update on the OTA server. (Disable `Require signed app images`, `make` and put the binary file onto the OTA server). Then when you ESP tries the OTA update, it should read
+## Testing Signed App Images
+
+You can test the image signing by putting an unsigned update on the OTA server. (Disable `Require signed app images`, `make` and put the binary file onto the OTA server in a folder respective of `APP_VERSION_CODE`). Then when you ESP tries the OTA update, it should read
 ```
 E (26232) secure_boot: image has invalid signature version field 0xffffffff
 E (26234) esp_image: Secure boot signature verification failed
-[MAIN]  N: Error Occurred. Error #: 9
+[MAIN]  N: Error Occurred. Error #: -9
 ```
 
 ## Response to Pi
-The ESP publishes the error code during OTA Update to the mqtt topic "ota". The error code 9 corresponds to failed secure boot.
+If invalid secure boot occurs, the ESP published a warning to the mqtt topic `CONFIG_DEVICE_ID/error` (i.e. esp32-1/error). 
+The pi will then warn the user
