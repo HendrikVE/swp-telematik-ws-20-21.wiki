@@ -125,6 +125,7 @@ Now a list of the commands used to interact with the ESP. All these commands mus
 * `make monitor` reads the output of the ESP.  To break out of monitor mode, press `Ctrl+5`.
 * `make flash monitor` first flash, then monitor
 * `make -j 4`. The `-j 4` option can be added to use 4 threads for speed-up. Building the binary takes quite some time, and very annoyingly, the entire binary is rebuild any time you make a change in the menunconfig, so this is recommended. However, if one thread errors out the others still run through so you might not notice the error, which is why I would let it build with only one thread the first time. 
+* you can close the monitor with Strg + ] (Strg + Alt Gr + 9)
 
 
 
