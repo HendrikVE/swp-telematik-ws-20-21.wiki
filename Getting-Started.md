@@ -7,7 +7,7 @@ Get this repo with: `git clone --recurse-submodules https://github.com/HendrikVE
 * 1 Rasberry Pi with 16GB SD card or more
 * 1 USB-Stick 8GB or more
 * 1 private & public  key pair for ssh kommunikation with the rasberry pi
-* 1 private key file for encrypting the ESP-Rasberry communication
+
 
 ## Setting Up OpenHabian
 
@@ -28,9 +28,17 @@ mount the SD card on a computer and open the partition rootfs. All following pat
    * change #PasswordAuthentication yes to PasswordAuthentication no
    * change #PermitEmptyPasswords no to PermitEmptyPasswords no
         
-save your changes and put the SD card back in to the Raspberry Pi to boot it. After it is Booted, navigate to ~/swp-telematik-ws-20-21/openHABian/scripts/local_machine/ and run remote_setup_pi_openhabian.sh to start the setup process for this project. Please follow all directives of the Script.
+save your changes and put the SD card back in to the Raspberry Pi to boot it. 
 
-afterwards make sure to copy the generated certificates to a USB-Stick
+### Installation from Linux Computer
+
+After it is Booted, navigate to ~/swp-telematik-ws-20-21/openHABian/scripts/local_machine/ and run remote_setup_pi_openhabian.sh to start the setup process for this project. Please follow all directives of the Script.
+
+### Errors
+
+If you receive the Error `Access to /home/username/.ssh/config file not found` connect manually to the pi with the command `ssh <ip from pi>` and enter yes. the connection will be denied. now run the script again.
+
+
 
 ### Configuring Putty to connect to the rasberry pi
 
