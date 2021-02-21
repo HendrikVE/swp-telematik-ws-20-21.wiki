@@ -169,3 +169,7 @@ As I said above, the certs for the ESP are stored in `swp-telematik-ws-20-21/ope
 On the PI, the certs are stored in `/home/openhabian/CA` for the OTA server and `/etc/mosquitto/ca_certificates` and `/etc/mosquitto/certs` for the MQTT server. 
 
 The certs are tied to IP addresses, so if you get a new router or your router changes the IP of the PI or ESP, connection will be refused. You can set an IP to be permanent in the settings of your router, and should do so. If you get a new router with a different address range, you have to remake the certs.  
+
+### Flashing error
+
+if you have an error like `embed_txt/ca.crt' can not be created`, set the read write permissions for the build folder and the files within to all.
