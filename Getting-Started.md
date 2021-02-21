@@ -39,11 +39,6 @@ After it is Booted, navigate to ~/swp-telematik-ws-20-21/openHABian/scripts/loca
 If you receive the Error `Access to /home/username/.ssh/config file not found` connect manually to the pi with the command `ssh <ip from pi>` and enter yes. the connection will be denied. now run the script again.
 
 
-
-### Configuring Putty to connect to the rasberry pi
-
-TODO
-
 # Set Up the ESP and ESP-Programming Environment
 
 ## Clone the repository
