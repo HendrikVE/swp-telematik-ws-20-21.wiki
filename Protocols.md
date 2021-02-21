@@ -38,6 +38,11 @@
 - Changeover to openHAB 3
 - Testing the startscripts
 
+# 10.1.2021: Group meeting in Webex
+
+- Discussion of last week's progress
+- Some problem solving
+
 # 18.1.2021: Group meeting in Webex
 
 - Discussion and preparation of the presentation
@@ -55,3 +60,15 @@
 - Discussion off some test results
 - Discussion of the third attack, refining of current attacks
 - new issues opened
+
+# 8.2.2021: Group meeting in Webex
+
+- continuing work on the Getting Started Guide
+- Discussion off some script troubles
+- Discussion of the wlan attack
+
+# 15.2.2021: Group meeting in Webex
+
+- refining scripts
+- Discussion about some issues
+- Discussion of the wlan attack, toubleshooting
