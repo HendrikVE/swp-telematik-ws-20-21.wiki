@@ -35,7 +35,7 @@ save your changes and put the SD card back in to the Raspberry Pi to boot it.
 
 After it is Booted, navigate to ~/swp-telematik-ws-20-21/openHABian/scripts/local_machine/ and run remote_setup_pi_openhabian.sh to start the setup process for this project. Please follow all directives of the Script.
 
-Afterwards connect to the pi with `ssh openhabian_pi` and enter the command `sudo reboot` to reboot the pi. After the reboot the pi Setup is finished. you can connect to the openhab user interface by going to <pi ip>:8080 with your browser
+Afterwards connect to the pi with `ssh openhabian_pi` and enter the command `sudo reboot` to reboot the pi. After the reboot the pi Setup is finished. you can connect to the openhab user interface by going to [pi ip]:8080 with your browser. Here you first choose a username and passwort and follow the setup scripts. At the point where you are asked for extensions, search for mqtt and istall the mqtt extension.
 
 ### Errors
 
