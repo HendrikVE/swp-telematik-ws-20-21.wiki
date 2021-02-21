@@ -76,7 +76,7 @@ wlan0: AP-ENABLED
 ...
 ```
 
-show up. if they dont show up, restart the pi and check again. if the error persists, check if the message `rfkill: WLAN soft blocked` is displayed. if it is unblock wifi with `rpi ~$ sudo rfkill unblock wlan` and try again. Afterwards close the instance and run `sudo nano /etc/default/hostapd` insert here
+show up. if they dont show up, restart the pi and check again. if the error persists, check if the message `rfkill: WLAN soft blocked` is displayed. if it is unblock wifi with `sudo rfkill unblock wlan` and try again. Afterwards close the instance and run `sudo nano /etc/default/hostapd` insert here
 
 ```
 RUN_DAEMON=yes
