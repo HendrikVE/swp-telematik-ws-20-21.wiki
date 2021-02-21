@@ -34,6 +34,8 @@ save your changes and put the SD card back in to the Raspberry Pi to boot it.
 
 After it is Booted, navigate to ~/swp-telematik-ws-20-21/openHABian/scripts/local_machine/ and run remote_setup_pi_openhabian.sh to start the setup process for this project. Please follow all directives of the Script.
 
+Afterwards connect to the pi with `ssh openhabian_pi` and enter the command `sudo reboot` to reboot the pi. After the reboot the pi Setup is finished. you can connect to the openhab user interface by going to <pi ip>:8080 with your browser
+
 ### Errors
 
 If you receive the Error `Access to /home/username/.ssh/config file not found` connect manually to the pi with the command `ssh <ip from pi>` and enter yes. the connection will be denied. now run the script again.
