@@ -13,11 +13,12 @@ Get this repo with: `git clone --recurse-submodules https://github.com/HendrikVE
 
 ### Installing Openhabian
 
-go To [https://www.openhab.org/](https://www.openhab.org/) and Download OpenHabian 3. Install the Image on the SD-Card. you can use the programm Etcher for this. Now insert the SD Card into the pi and start the pi. Wait until the installation is finished. The standard username and password for the openhabian system is **openhabian:openhabian** . Clone the project Repository into your Home folder. Then shutdown the pi.
+go To [https://www.openhab.org/](https://www.openhab.org/) and Download OpenHabian 3. Install the Image on the SD-Card. you can use the programm Etcher for this. Now insert the SD Card into the pi and start the pi. Wait until the installation is finished. The standard username and password for the openhabian system is **openhabian:openhabian** . Then shutdown the pi and connect the sd card to your computer.
 
+Make sure you cloned the repository to your home directory on your computer. Have the ssh keys ready.
 Note: should you not already have a key, you can generate one with `ssh-keygen`
 
-### Copying Setup Scripts
+### Setup SSH Connection
 
 _All information for this part can also be found in the readme file in swp-telematik-ws-20-21/openHABian/scripts/local_machine/_
 
@@ -30,7 +31,7 @@ mount the SD card on a computer and open the partition rootfs. All following pat
         
 save your changes and put the SD card back in to the Raspberry Pi to boot it. 
 
-### Installation from Linux Computer
+### Installation from Linux Computer using Setup Scripts
 
 After it is Booted, navigate to ~/swp-telematik-ws-20-21/openHABian/scripts/local_machine/ and run remote_setup_pi_openhabian.sh to start the setup process for this project. Please follow all directives of the Script.
 
