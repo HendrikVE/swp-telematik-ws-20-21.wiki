@@ -55,6 +55,7 @@ channel=1
 hw_mode=g
 ieee80211n=1
 ieee80211d=1
+ieee80211w=0
 country_code=DE
 wmm_enabled=1
 
