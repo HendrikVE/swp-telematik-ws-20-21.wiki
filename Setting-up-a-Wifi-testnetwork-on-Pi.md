@@ -34,7 +34,7 @@ dhcp-range=192.168.1.100,192.168.1.200,255.255.255.0,24h
 dhcp-option=option:dns-server,192.168.1.1
 ```
 
-now test the configuration with ´dnsmasq --test -C /etc/dnsmasq.conf´. it should end with ok. now run
+now test the configuration with `dnsmasq --test -C /etc/dnsmasq.conf`. it should end with ok. now run
 
 ```
 sudo systemctl restart dnsmasq
