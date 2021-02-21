@@ -96,7 +96,7 @@ to enable the internet connection if desired run `sudo nano /etc/sysctl.conf` an
 ```
 sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
-sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"
+sudo nano /etc/rc.local"
 ```
 
 here insert bevore the line with exit 0 `iptables-restore < /etc/iptables.ipv4.nat`
