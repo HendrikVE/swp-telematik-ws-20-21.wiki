@@ -72,3 +72,10 @@
 - refining scripts
 - Discussion about some issues
 - Discussion of the wlan attack, toubleshooting
+
+# 22.2.2021: Group meeting in Webex
+
+- discussion of wiki pages
+- watching videos of attacks
+- discussion about the presentation
+- updating issues
