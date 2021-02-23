@@ -68,5 +68,4 @@ E (26234) esp_image: Secure boot signature verification failed
 ```
 
 ## Response to Pi
-If invalid secure boot occurs, the ESP published a warning to the mqtt topic `myhome/CONFIG_DEVICE_ID/error` (i.e. myhome/esp32-1/error). 
-The pi will then warn the user 
+If invalid secure boot occurs, the ESP published a warning to the mqtt topic `myhome/CONFIG_DEVICE_ID/error` (i.e. myhome/esp32-1/error), and also `openhab/alarm/warning`. The OTA sitemap will then display a warning
