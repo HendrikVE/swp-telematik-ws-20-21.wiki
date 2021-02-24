@@ -21,8 +21,21 @@ When changing to alarm, an alarm sound will be played until the level is switche
 First explain the motivation behind over the air. In a real scenario, the ESPs might be in a hard to reach location or we are just lazy, so we would like to push potential updates from out computer and the ESP grabs them automatically. The pi is our OTA server, the esp will ask it periodically if there are new updates. But then what happens if someone gets access to the OTA server through a vulnerability? They could put a malicious update onto the server (for example one that always reports the window as closed even if it is open). And this is where secure boot adds an extra level of protection, because it insures the esp only runs code we have signed. 
 
 On the pi, if you have it preflashed, there should be 4 binaries in `/var/www/html`. If not you have to move them there yourself. In `/var/www/html/esp32-1` there is a directory `2` containing an image `APP_VERSION_CODE == 2` and `APP_VERSION_NAME == 1.0.1`. It  is a signed image and has secure boot enabled. Then there is a directory `3`, containing an image with `APP_VERSION_CODE == 3` and `APP_VERSION_NAME == 1.0.1(hacked)`. It is not signed. Both these images have `CONFIG_DEVICE_ID == esp32-1` Similarly, in `/var/www/html/esp32-2` there are the same directories with the same images, just that the `2` image also does not have secure boot enabled, and both images have `CONFIG_DEVICE_ID == esp32-2`.
+```
+/var/www/html
+├── esp32-1
+│   ├── 2
+│   │   └── window_alert.bin
+│   └── 3
+│       └── window_alert.bin
+└── esp32-2
+    ├── 2
+    │   └── window_alert.bin
+    └── 3
+        └── window_alert.bin
+```
 
-Then go to the OTA sitemape. Then you can plug in esp32-1 and afterwards esp32-2. Both will update to 1.0.1, but esp32-1 will reject the "hacked" version because secure boot is enabled and will give a warning on the sitemap that secure boot failed, while esp32-2 will update to the hacked version. 
+Then go to the OTA sitemape. `esp32-1` and `esp32-2` should both be flashed with images `APP_VERSION_CODE == 1` and `APP_VERSION_NAME == 1.0.0`. Then you can plug in esp32-1 and afterwards esp32-2. Both will update to 1.0.1, but esp32-1 will reject the "hacked" version because secure boot is enabled and will give a warning on the sitemap that secure boot failed, while esp32-2 will update to the hacked version. 
 
 You should also explain how the secure boot works. You generate a public private key pair. So something encrypted with the private key can only be decrypted with the public key and vise versa. In the esp the public key is stored (either burned in with genuine secure boot, or stored in flash which only protects against OTA attacks but not physical attacks), the private key you keep somewhere secret. An image is signed by calculating a hash of the binary file and then encrypting that hash with your private key. This so called "digital signature" is then appended to the image. On the ESP, the signature is once again decrypted with the ESP's public key. The ESP then computes the hash of the image, and compares the computed hash with the one from the digital signature. If they match, the image is valid. This works because if an attacked encrypted the hash with a different key or no key at all, then "decrypting" it with the public key on the ESP would result in a nonsense result.
 
