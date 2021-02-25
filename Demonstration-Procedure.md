@@ -39,5 +39,9 @@ Then go to the OTA sitemape. `esp32-1` and `esp32-2` should both be flashed with
 
 You should also explain how the secure boot works. You generate a public private key pair. So something encrypted with the private key can only be decrypted with the public key and vise versa. In the esp the public key is stored (either burned in with genuine secure boot, or stored in flash which only protects against OTA attacks but not physical attacks), the private key you keep somewhere secret. An image is signed by calculating a hash of the binary file and then encrypting that hash with your private key. This so called "digital signature" is then appended to the image. On the ESP, the signature is once again decrypted with the ESP's public key. The ESP then computes the hash of the image, and compares the computed hash with the one from the digital signature. If they match, the image is valid. This works because if an attacked encrypted the hash with a different key or no key at all, then "decrypting" it with the public key on the ESP would result in a nonsense result.
 
+## Spam attack
+
+You turn on the spam attack at `make menuconfig`, `spam attack`. You can use the ota sitemap which displays two ESPs. You can use `esp32-1` to spam `esp32-2/window-sensor-1`. Chose type randomly. Explain the point of the attack. Remember to put the APP_VERSION_CODE` high so that it doesn't update itself before. 
+
 Here is a diagram which can be used to explain the setup to people:
 [[/images/project_setup.png|project setup]]
