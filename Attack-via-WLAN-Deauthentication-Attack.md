@@ -42,10 +42,13 @@ it will show you a list of your network interfaces. identify your wlan adapter a
 run the commands 
 ```
 > sudo airmon-ng start [wlan adapter]
+```
+It might be that your old device vanishes and a new one appears. For example `wlp4s0` might change to `wlp4s0mon`. You should check again with `iwconfig`.
+```
 > sudo airodump-ng [wlan adapter]
 ```
 
-this will put your wlan adapter into the monitoring mode and show you a list of all aktive wlan networks. Note down the bssid and channel of your testnetwork. alternatively you can look up the mac adress of your network on your router. It will look something like this:
+this will put your wlan adapter into the monitoring mode and show you a list of all active wlan networks. Note down the bssid and channel of your testnetwork. alternatively you can look up the mac adress of your network on your router. It will look something like this:
 
 ```
  BSSID              PWR  Beacons    #Data, #/s  CH  MB   ENC  CIPHER AUTH ESSID
