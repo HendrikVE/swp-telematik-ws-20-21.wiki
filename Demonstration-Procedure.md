@@ -43,5 +43,7 @@ You should also explain how the secure boot works. You generate a public private
 
 You turn on the spam attack at `make menuconfig`, `spam attack`. You can use the ota sitemap which displays two ESPs. You can use `esp32-1` to spam `esp32-2/window-sensor-1`. Chose type randomly. Explain the point of the attack. Remember to put the APP_VERSION_CODE` high so that it doesn't update itself before. 
 
+## Diagram
+
 Here is a diagram which can be used to explain the setup to people:
 [[/images/project_setup.png|project setup]]
