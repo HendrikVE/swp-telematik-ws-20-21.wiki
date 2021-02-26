@@ -74,7 +74,8 @@ go to your testnetwork router and look up the mac adress of you targed device.
 ```
 the iot device  is now blocked. You can stop the attack with strg-c
 
-To get your wlan back after `sudo airmon-ng check kill` use `sudo service NetworkManager restart`.
+To get your wlan back after `sudo airmon-ng check kill` sometimes you might have to restart your pc, very annoying.
+However what you can try is `sudo airmon-ng stop [WLAN adapter]` to put your device back into managed mode, then `sudo service NetworkManager restart` and `sudo service wpa_supplicant restart`.
 
 # Troubleshooting
 ## No such BSSID available
