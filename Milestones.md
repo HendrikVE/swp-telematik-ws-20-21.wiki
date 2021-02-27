@@ -9,10 +9,10 @@
 * December 8th, 2020: Presentation date of the topic presentation
 * until 23.12.20 quick setup of the basic smart home center
 * January 19th, 2021: Presentation date of the interim results
-
-## In progress
 * Implementation and documentation of the attacks by 1/31/21
 * until 20.2.21 implementation or adaptation of the user interface for the user (web interface, apps)
+
+## In progress
 * March 2nd, 2021: final presentation
 * by March 10, 21: complete the Getting Started Guide
 * by March 20th, 21: Completion of the documentation
