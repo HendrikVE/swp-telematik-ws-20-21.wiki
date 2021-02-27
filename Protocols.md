@@ -79,3 +79,7 @@
 - watching videos of attacks
 - discussion about the presentation
 - updating issues
+
+# 27.2.2021: Group meeting in Webex
+
+- discussion and group work on the presentation
