@@ -17,6 +17,8 @@ The security system has 3 levels:
 
 When changing to alarm, an alarm sound will be played until the level is switched back to Idle. An alarm will be triggered while the Security System is active and an ESP sends a window status "OPEN" to openHAB. The system goes in to the warning level when the ESP32-1 publishes a value on topic `openhab/alarm/warning`. It will also publish a value on its error topic. The reason of the warning will then be displayed on the sitemap. The warning message will be cleared when changing the alarm level back to idle.
 
+**Warning!** When the demo should be shut down, then please always shutdown the Raspberry Pi properly with `sudo shutdown 0`. Never just unplug it, as it could harm the data on the SD-card.
+
 ## OTA Attack
 First explain the motivation behind over the air. In a real scenario, the ESPs might be in a hard to reach location or we are just lazy, so we would like to push potential updates from out computer and the ESP grabs them automatically. The pi is our OTA server, the esp will ask it periodically if there are new updates. But then what happens if someone gets access to the OTA server through a vulnerability? They could put a malicious update onto the server (for example one that always reports the window as closed even if it is open). And this is where secure boot adds an extra level of protection, because it insures the esp only runs code we have signed. 
 
