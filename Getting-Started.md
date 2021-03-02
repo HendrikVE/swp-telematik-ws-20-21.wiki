@@ -41,6 +41,8 @@ Afterwards connect to the pi with `ssh openhabian_pi` and enter the command `sud
 
 If you receive the Error `Access to /home/username/.ssh/config file not found` connect manually to the pi with the command `ssh <ip from pi>` and enter yes. the connection will be denied. now run the script again.
 
+if you receive Host key verification failed, use the suggested removel line and run the script again.
+
 
 # Set Up the ESP and ESP-Programming Environment
 
