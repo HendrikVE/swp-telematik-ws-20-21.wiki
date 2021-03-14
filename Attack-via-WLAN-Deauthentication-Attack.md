@@ -12,6 +12,8 @@ One Way to disable an iot device is by disconnecting it from the network. If it 
 
 # How to Attack
 
+**Important: Use only your own Testnetwork or Networks you have permission from the Owner to Attack**
+
 0. run `sudo airmon-ng check` and note down the processes to restart them after you're done with the attack(so that you don't have to restart your computer to get back wifi)
 
 1. kill all other processes which currently use your wlan adapter.
