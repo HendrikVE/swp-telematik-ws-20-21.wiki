@@ -50,6 +50,9 @@ You want the window topic to change to open so that the annoying alarm is played
 **Important:**
 The alarm is played if the security status changes to `ALARM`. This happens if the `Group Window` topic changes from `CLOSED` to `OPEN`. It will not happen if the `Group Window` topic is open from startup. The `Group Window` is open if any of the three ESP `ESP32-1 WindowSensor1`, `ESP32-2 WindowSensor1` or `ESP32-3 WindowSensor1` is open. So if your window topic changes to open, but any of the other window topics was already open, there will be no alarm. So before the demonstration close all the topics by ssh into the pi and running `mosquitto_pub -d -h localhost -p 1883 -t "myhome/esp32-2/window-sensor-1" -u <mqtt username> -P <mqtt password> -m "CLOSED"` for the three ESPs. Then `Group Window` is closed.
 
+## WLAN deauthentication attack
+See the section `How to Attack` at [[Attack-via-WLAN-Deauthentication-Attack]]
+
 ## Diagram
 
 Here is a diagram which can be used to explain the setup to people:
