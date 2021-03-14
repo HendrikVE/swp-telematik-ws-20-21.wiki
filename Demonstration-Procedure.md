@@ -43,7 +43,14 @@ You should also explain how the secure boot works. You generate a public private
 
 ## Spam attack
 
-You turn on the spam attack at `make menuconfig`, `spam attack`. You can use the ota sitemap which displays two ESPs. You can use `esp32-1` to spam `esp32-2/window-sensor-1`. Chose type randomly. Explain the point of the attack. Remember to put the APP_VERSION_CODE` high so that it doesn't update itself before. 
+You turn on the spam attack at `make menuconfig`, `spam attack`. Reuse the ota sitemap which displays two ESPs. Chose device `esp32-1` and topic `window-sensor-1`. Chose type random. Explain the point of the attack. Remember to put the `APP_VERSION_CODE` high before so that it doesn't update itself before. 
+
+You want the window topic to change to open so that the annoying alarm is played. Plug a speaker into the PI so that the alarm can be played. 
+
+**Important:**
+The alarm is played if the security status changes to `ALARM`. This happens if the `Group Window` Topic changes from `CLOSED` to `OPEN`. It will not happen if the `Group Window` topic is open from startup. The `Group Window` is open if any of the three ESP `ESP32-1 WindowSensor1`, `ESP32-2 WindowSensor1` or `ESP32-3 WindowSensor1` is open. So if your window topic changes to open, but any of the other window topics was already open, there will be no alarm. So before the demonstration close all the topics by sshing to the pi and running `mosquitto_pub -d -h localhost -p 1883 -t "myhome/esp32-2/window-sensor-1" -u <mqtt username> -P <mqtt password> -m "CLOSED"` for the three ESPs. Then `Group Window` is then closed.
+
+
 
 ## Diagram
 
