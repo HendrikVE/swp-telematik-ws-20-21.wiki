@@ -53,7 +53,7 @@ Clone the git repository from [https://github.com/HendrikVE/swp-telematik-ws-20-
 
 ## Setting up the environment
 
-Go to `ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to setup the environment. It could take a bit. Afterwards open a new shell so that the updated `.bashrc` takes effect.
+Go to `ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to setup the environment. It could take a bit.
 
 The script gets a bunch of dependencies. It then downloads the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) and [xtensa-esp32 toolchain](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html), and stores them in `~/esp32/esp-idf` and `~/esp32/xtensa-esp32-elf` respectively. We use older versions for compatibility reasons so if you see a warning like `WARNING: Toolchain version is not supported: crosstool-ng-1.22.0-97-gc752ad5` at some point don't worry about it. The script also adds the exports to the bottom of your `.profile`:
 
