@@ -5,21 +5,21 @@ Clone this repository with the `--recurse-submodules` flag.
 ## Requirements
 
 * 1 Rasberry Pi with 16GB SD card or more
-* 1 private & public  key pair for ssh kommunikation with the rasberry pi
+* 1 private & public  key pair for ssh communication with the Rasberry Pi
 
 
-## Setting Up OpenHabian
+## Setting Up OpenHABian
 
-### Installing Openhabian
+### Installing OpenHABian
 
-go To [https://www.openhab.org/](https://www.openhab.org/) and Download OpenHabian 3. Install the Image on the SD-Card. you can use the programm Etcher for this. Now insert the SD Card into the pi and start the pi. Wait until the installation is finished. The standard username and password for the openhabian system is **openhabian:openhabian** . Then shutdown the pi and connect the sd card to your computer.
+Go to [https://www.openhab.org/](https://www.openhab.org/) and download OpenHABian 3. Install the Image on the SD card. you can use the program `Etcher` for this. Now insert the SD Card into the Pi and start the Pi. Wait until the installation is finished. The standard username and password for the openhabian system is **openhabian:openhabian** . Then shutdown the Pi and connect the SD card to your computer.
 
 Make sure you cloned the repository to your home directory on your computer. Have the ssh keys ready.
 Note: should you not already have a key, you can generate one with `ssh-keygen`
 
 ### Setup SSH Connection
 
-_All information for this part can also be found in the readme file in swp-telematik-ws-20-21/openHABian/scripts/local_machine/_
+_All information for this part can also be found in the README file in openHABian/scripts/local_machine/_
 
 mount the SD card on a computer and open the partition rootfs. All following paths are related to rootfs partition on the SD card.
 1. add your public key from the first keypair to /home/openhabian/.ssh/authorized_keys by opening the file and pasting the public key inside it.
@@ -28,22 +28,22 @@ mount the SD card on a computer and open the partition rootfs. All following pat
    * change #PasswordAuthentication yes to PasswordAuthentication no
    * change #PermitEmptyPasswords no to PermitEmptyPasswords no
         
-save your changes and put the SD card back in to the Raspberry Pi to boot it. 
+Save your changes and put the SD card back in to the Raspberry Pi to boot it. 
 
 ### Installation from Linux Computer using Setup Scripts
 
-After it is Booted, navigate to ~/swp-telematik-ws-20-21/openHABian/scripts/local_machine/ and run remote_setup_pi_openhabian.sh to start the setup process for this project. Please follow all directives of the Script.
+After it is booted, navigate to `openHABian/scripts/local_machine/` and run the script `remote_setup_pi_openhabian.sh` to start the setup process for this project. Please follow all directives of the script.
 
-Afterwards connect to the pi with `ssh openhabian_pi` and enter the command `sudo reboot` to reboot the pi. After the reboot the pi Setup is finished. you can connect to the openhab user interface by going to [pi ip]:8080 with your browser. Here you first choose a username and passwort and follow the setup scripts. At the point where you are asked for extensions, search for mqtt and istall the mqtt extension.
+Afterwards connect to the Pi with `ssh openhabian_pi` and enter the command `sudo reboot` to reboot the Pi. After the reboot the Pi setup is finished. You can connect to the openhab user interface by going to `[IP of the Pi]:8080` with your browser. Here you first choose a username and password and follow the setup scripts. At the point where you are asked for extensions, search for mqtt and install the mqtt extension.
 
 ### Errors
 
-If you receive the Error `Access to /home/username/.ssh/config file not found` connect manually to the pi with the command `ssh <ip from pi>` and enter yes. the connection will be denied. now run the script again.
+If you receive the error `Access to /home/username/.ssh/config file not found` connect manually to the Pi with the command `ssh <IP of Pi>` and enter yes. The connection will be denied. Now run the script again.
 
-if you receive Host key verification failed, use the suggested removel line and run the script again.
+If you receive Host key verification failed, use the suggested removal line and run the script again.
 
 
-# Set Up the ESP and ESP-Programming Environment
+# Setup the ESP and ESP programming environment
 
 ## Clone the repository
 
@@ -53,7 +53,7 @@ Clone the git repository from [https://github.com/HendrikVE/swp-telematik-ws-20-
 
 ## Setting up the environment
 
-Go to `swp-telematik-ws-20-21/ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to set up the environment. It could take a bit. Afterwards open a new tab so that the updated `.bashrc` takes effect.
+Go to `ESP32/window_alert/tools` and run `setup_esp32_environment.sh` to setup the environment. It could take a bit. Afterwards open a new shell so that the updated `.bashrc` takes effect.
 
 The script gets a bunch of dependencies. It then downloads the [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/) and [xtensa-esp32 toolchain](https://docs.espressif.com/projects/esp-idf/en/release-v3.0/get-started/linux-setup.html), and stores them in `~/esp32/esp-idf` and `~/esp32/xtensa-esp32-elf` respectively. We use older versions for compatibility reasons so if you see a warning like `WARNING: Toolchain version is not supported: crosstool-ng-1.22.0-97-gc752ad5` at some point don't worry about it. The script also adds the exports to the bottom of your `.profile`:
 
@@ -67,24 +67,24 @@ Note that the `.profile` only activates if you start a new login shell. You can 
 
 To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-gcc -v`.
 
-**if the check does not work, check your .profile file in your home folder (aktivate show hidden files to find it) and make sure the above mentioned paths are copied to the bottom.**
+**If the check does not work, check your `.profile` file in your home folder (activate show hidden files to find it) and make sure the above mentioned paths are copied to the bottom.**
 
-Then, also run the other script in `swp-telematik-ws-20-21/ESP32/window_alert/tools` called `init_project.sh`, which copies the default config to our project.
+Then, also run the other script in `ESP32/window_alert/tools` called `init_project.sh`, which copies the default config to our project.
 
 ## Configuring and flashing the ESP
 
-Now we can connect to the esp. The connection is established over serial port. First things first, you should add your user to
+Now we can connect to the ESP. The connection is established over serial port. First things first, you should add your user to
 the `dialout` group, so that you have required rights to write to serial. Do this with `sudo usermod -a -G dialout $USER`. Adding a user to a group is not registered until you start a new login shell, I really recommend just logging out of your account. After you have logged in again, you can check your group membership with `id`.
 
 Afterwards, list serial ports with `ls /dev/tty*`. Then connect the ESP to your computer with USB, and list the serial ports again. 
 The port that has newly appeared is the one you use to connect. It will usually be `ttyUSB0`.
-In `swp-telematik-ws-20-21/ESP32/window_alert` run `make menuconfig`. Navigate to `Serial flasher config` and set the `Default serial port` to `/dev/<serial-port>`, with `<serial-port>` being whatever you found before. 
+In `ESP32/window_alert` run `make menuconfig`. Navigate to `Serial flasher config` and set the `Default serial port` to `/dev/<serial-port>`, with `<serial-port>` being whatever you found before. 
 
 If you are building the project on a VM, getting the VM to recognize the USB is a bit more involved. [This is a nice tutorial for VirtualBox](https://www.linuxbabe.com/virtualbox/access-usb-from-virtualbox-guest-os). 
  
-Before we flash, there are still some more settings we have to set. Again in `make menuconfig`, go to `OTA config` and enter the IP of the pi into `OTA server address`. You can ignore the rest for now (OTA server does not actually require a password). Go to `WiFi config` and enter your WiFi SSID and password. Finally, go to `MQTT config` and again enter your MQTT username, password and IP of the pi.
+Before we flash, there are still some more settings we have to set. Again in `make menuconfig`, go to `OTA config` and enter the IP of the Pi into `OTA server address`. You can ignore the rest for now (OTA server does not actually require a password). Go to `WiFi config` and enter your WiFi SSID and password. Finally, go to `MQTT config` and again enter your MQTT username, password and IP of the pi.
 
-Both the OTA and MQTT Server communicate with the ESP over SSL and also require a client certificate, these certs are all automatically generated by the `remote_setup_pi_openhabian.sh` script and copied to your local machine. You have run that script already when setting up the pi. The certs are located in `swp-telematik-ws-20-21/openHABian/scripts/local_machine/certs_for_window_alert`. You need `ca.crt`, `esp32-1.crt` and `esp32-1.key`. Copy them to `/swp-telematik-ws-20-21/ESP32/window_alert/src/storage/certs`. Rename `esp32-1.crt`, `esp32-1.key` to `client.crt` and `client.key`. Note that the `remote_setup_pi_openhabian.sh` script generates an `esp32-n.crt` and `esp32-n.key` cert pair for each ESP so that you can use different client certs for different ESPs.
+Both the OTA and MQTT Server communicate with the ESP over SSL and also require a client certificate, these certs are all automatically generated by the `remote_setup_pi_openhabian.sh` script and copied to your local machine. You have run that script already when setting up the Pi. The certs are located in `openHABian/scripts/local_machine/certs_for_window_alert`. You need `ca.crt`, `esp32-1.crt` and `esp32-1.key`. Copy them to `ESP32/window_alert/src/storage/certs`. Rename `esp32-1.crt`, `esp32-1.key` to `client.crt` and `client.key`. Note that the `remote_setup_pi_openhabian.sh` script generates an `esp32-n.crt` and `esp32-n.key` cert pair for each ESP so that you can use different client certs for different ESPs.
 
 Now you can run `make flash monitor`. After build and flash, you should see something like this:
 
@@ -120,16 +120,14 @@ The ESP says the window sensor is open. You can connect the magnet sensor to pin
 
 (The 404 is expected behavior, just the ESP trying to do an OTA update, see Update Server page)
 
-Now a list of the commands used to interact with the ESP. All these commands must be run from `swp-telematik-ws-20-21/ESP32/window_alert`:
+Now a list of the commands used to interact with the ESP. All these commands must be run from `ESP32/window_alert`:
 * `make menuconfig` is just a safe way to set variables in a file called `sdkconfig`, which stores the configuration for the ESP. You can add more options to this menu by editing a file called `Kconfig.projbuild` located in `window_alert/src`. 
 * `make` builds the binary. 
 * `make flash` flashes the binary to the ESP and rebuilds before if necessary. 
 * `make monitor` reads the output of the ESP.  To break out of monitor mode, press `Ctrl+5`.
 * `make flash monitor` first flash, then monitor
-* `make -j 4`. The `-j 4` option can be added to use 4 threads for speed-up. Building the binary takes quite some time, and very annoyingly, the entire binary is rebuild any time you make a change in the menunconfig, so this is recommended. However, if one thread errors out the others still run through so you might not notice the error, which is why I would let it build with only one thread the first time. 
+* `make -j 4`. The `-j 4` option can be added to use 4 threads for speed-up. Building the binary takes quite some time, and very annoyingly, the entire binary is rebuild any time you make a change in the menuconfig, so this is recommended. However, if one thread errors out the others still run through so you might not notice the error, which is why I would let it build with only one thread the first time. 
 * you can close the monitor with Strg + ] (Strg + Alt Gr + 9)
-
-
 
 
 ## Troubleshooting
@@ -166,11 +164,11 @@ Something like that: `Connecting........_____....._____....._____....._____.....
 You can change the baud rate in `Serial flasher config` from `make menuconfig`. Try the three different suggested rates.
 
 ### SSL Errors
-As I said above, the certs for the ESP are stored in `swp-telematik-ws-20-21/openHABian/scripts/local_machine/certs_for_window_alert`.
-On the PI, the certs are stored in `/home/openhabian/CA` for the OTA server and `/etc/mosquitto/ca_certificates` and `/etc/mosquitto/certs` for the MQTT server. 
+As said above, the certs for the ESP are stored in `openHABian/scripts/local_machine/certs_for_window_alert`.
+On the Pi, the certs are stored in `/home/openhabian/CA` for the OTA server and `/etc/mosquitto/ca_certificates` and `/etc/mosquitto/certs` for the MQTT server. 
 
 The certs are tied to IP addresses, so if you get a new router or your router changes the IP of the PI or ESP, connection will be refused. You can set an IP to be permanent in the settings of your router, and should do so. If you get a new router with a different address range, you have to remake the certs.  
 
 ### Flashing error
 
-if you have an error like `embed_txt/ca.crt' can not be created`, set the read write permissions for the build folder and the files within to all.
+If you have an error like `embed_txt/ca.crt' can not be created`, set the read write permissions for the build folder and the files within to all.
