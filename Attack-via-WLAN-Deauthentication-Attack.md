@@ -142,4 +142,4 @@ at home the attacker then can use tools like wireshark to analyze the collected 
 
 # Attack prevention
 
-...
+Use Current WLAN Standards and dissable Support for old Standards whenever possible. Make sure you have good WLAN Radio strenght in areas where you use the WLAN. The attack gets more difficult the stronger the wlan signal is and forces the attacker to start the attack from a closer physical location, thus making it easier to detect. If you suspect such an attack against your network, record your own network traffic and analyse if large amounts of deauthentification packages are beeing send.
