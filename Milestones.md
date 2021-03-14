@@ -11,10 +11,11 @@
 * January 19th, 2021: Presentation date of the interim results
 * Implementation and documentation of the attacks by 1/31/21
 * until 20.2.21 implementation or adaptation of the user interface for the user (web interface, apps)
-
-## In progress
 * March 2nd, 2021: final presentation
 * by March 10, 21: complete the Getting Started Guide
+
+## In progress
+
 * by March 20th, 21: Completion of the documentation
 * by March 31, 2021: Handover of the Git repo with Webex Meeting
 * until April 15, 2021: handover of hardware
