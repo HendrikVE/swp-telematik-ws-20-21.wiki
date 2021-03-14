@@ -13,9 +13,10 @@
 * until 20.2.21 implementation or adaptation of the user interface for the user (web interface, apps)
 * March 2nd, 2021: final presentation
 * by March 10, 21: complete the Getting Started Guide
+* by March 20th, 21: Completion of the documentation
 
 ## In progress
 
-* by March 20th, 21: Completion of the documentation
+
 * by March 31, 2021: Handover of the Git repo with Webex Meeting
 * until April 15, 2021: handover of hardware
