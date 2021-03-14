@@ -5,7 +5,6 @@ Clone this repository with the `--recurse-submodules` flag.
 ## Requirements
 
 * 1 Rasberry Pi with 16GB SD card or more
-* 1 USB-Stick 8GB or more
 * 1 private & public  key pair for ssh kommunikation with the rasberry pi
 
 
