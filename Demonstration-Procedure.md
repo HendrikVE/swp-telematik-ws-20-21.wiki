@@ -22,35 +22,21 @@ When changing to alarm, an alarm sound will be played until the level is switche
 ## OTA Attack
 First explain the motivation behind over the air. In a real scenario, the ESPs might be in a hard to reach location or we are just lazy, so we would like to push potential updates from our computer and the ESP grabs them automatically. The Pi is our OTA server, the esp will ask it periodically if there are new updates. But then what happens if someone gets access to the OTA server through a vulnerability? They could put a malicious update onto the server (for example one that always reports the window as closed even if it is open). And this is where secure boot adds an extra level of protection, because it insures the esp only runs code we have signed. 
 
-On the Pi, if you have it preflashed, there should be 4 binaries in `/var/www/html`. If not, then you will have to move them there yourself. Either create you own binaries, or use the binaries provided in the repository in the `precompiled_binaries` directory. Make sure that the corresponding certificates are setup on the Pi, as they were compiled into the binaries.
+On the Pi, if you have it preflashed, there should be binaries in `/var/www/html`. If not, then you will have to move them there yourself. Either create you own binaries, or use the binaries provided in the repository in the `precompiled_binaries` directory. Make sure that the corresponding certificates are setup on the Pi, as they were compiled into the binaries.
 
-The directories are organized like the following:
-- esp32-1
-  - 1: the initial version 1.0.0 (1), signed and secure boot enabled
-  - 2: OTA update version 1.0.1 (2), signed and secure boot enabled
-  - 3: either ... (needs to be placed manually with e.g. SSH access. Thats part of showing your "hack" to the user)
+`/var/www/html/` is organized like the following:
+- `esp32-1/`
+  - `1/`: the initial version 1.0.0 (1), signed and secure boot enabled
+  - `2/`: OTA update version 1.0.1 (2), signed and secure boot enabled
+  - `3/`: either ... (needs to be placed manually with e.g. SSH access. Thats part of showing your "hack" to the user)
     - faulty OTA update version 1.0.2-HACK (3), unsigned (`3_no_signature` in `precompiled_binaries`)
     - same binary as in 1 (`3_reset_back_to_1` in `precompiled_binaries`)
-- esp32-2 (binaries are all unsigned and secure boot is disabled)
-  - 1: the initial version 1.0.0 (1), 
-  - 2: OTA update version 1.0.1 (2)
-  - 3: faulty OTA update version 1.0.2-HACK (3)
-  - 4: same binary as in 1
+- `esp32-2/` (binaries are all unsigned and secure boot is disabled)
+  - `1/`: the initial version 1.0.0 (1), 
+  - `2/`: OTA update version 1.0.1 (2)
+  - `3/`: faulty OTA update version 1.0.2-HACK (3)
+  - `4/`: same binary as in 1
     - OTA mechanism will enter a new cycle after loading 4 (which is 1). To stop this cycle simply rename `esp32-2/4` e.g. to `esp32-2/4_paused`
-
-```
-/var/www/html
-├── esp32-1
-│   ├── 2
-│   │   └── window_alert.bin
-│   └── 3
-│       └── window_alert.bin
-└── esp32-2
-    ├── 2
-    │   └── window_alert.bin
-    └── 3
-        └── window_alert.bin
-```
 
 Then go to the OTA sitemap. `esp32-1` and `esp32-2` should both be flashed with images `APP_VERSION_CODE == 1` and `APP_VERSION_NAME == 1.0.0`. Then you can plug in esp32-1 and afterwards esp32-2. Both will update to 1.0.1, but esp32-1 will reject the "hacked" version because secure boot is enabled and will give a warning on the sitemap that secure boot failed, while esp32-2 will update to the hacked version. 
 
