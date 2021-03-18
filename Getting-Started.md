@@ -12,7 +12,17 @@ Clone this repository with the `--recurse-submodules` flag.
 
 ### Installing OpenHABian
 
-Go to [https://www.openhab.org/](https://www.openhab.org/) and download OpenHABian 3. Install the Image on the SD card. you can use the program `Etcher` for this. Now insert the SD Card into the Pi and start the Pi. Wait until the installation is finished. The standard username and password for the openhabian system is **openhabian:openhabian** . Then shutdown the Pi and connect the SD card to your computer.
+Go to [https://www.openhab.org/](https://www.openhab.org/) and download OpenHABian 3. Install the Image on the SD card. You can use the program `Etcher` for this. 
+
+#### Configure WiFi Connection
+Leave the SD Card connected with your PC. For the Wi-Fi based setup to work, you'll need to make your SSID and password known to the system before the first boot. So uncomment and complete the lines reading `wifi_ssid=""` and `wifi_password=""` in openhabian.conf. (instructions taken from [openHAB docs](https://www.openhab.org/docs/installation/openhabian.html#wi-fi-based-setup-notes))
+
+#### Install image
+Now insert the SD Card into the Pi and start the Pi. Wait until the installation is finished. If you have configured the WiFi beforehand, the Pi will connect to your WiFi during installation. Installation progress can be found at
+* `http:[IP of the Pi in your local network]`
+* `ssh openhabian@[IP of the Pi in your local network]` with password `openhabian`. 
+
+The standard username and password for the openhabian system is **openhabian:openhabian** . Then shutdown the Pi and connect the SD card to your computer.
 
 Make sure you cloned the repository to your home directory on your computer. Have the ssh keys ready.
 Note: should you not already have a key, you can generate one with `ssh-keygen`
