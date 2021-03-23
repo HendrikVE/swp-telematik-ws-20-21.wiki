@@ -81,6 +81,10 @@ To see that the toolchain is installed correctly, you can run `xtensa-esp32-elf-
 
 Then, also run the other script in `ESP32/window_alert/tools` called `init_project.sh`, which copies the default config to our project.
 
+After that, you will still have to change the following values within `make menuconfig`:
+- In most cases you need to change `Serial flasher config -> Default serial port` to `/dev/ttyUSB0`
+- change `Partition Table -> Partition Table` from `Single factory app, no OTA` to `Factory app, two OTA definitions`
+
 ## Configuring and flashing the ESP
 
 Now we can connect to the ESP. The connection is established over serial port. First things first, you should add your user to
